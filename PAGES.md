@@ -26,3 +26,37 @@ GitHub Pages is **not enabled** on this private repo (`has_pages=false`). Even w
 
 - Do not invent project rows.
 - Do not publish secret values; `environments.secretsStatus` is presence/rotation metadata only.
+- Do not make this private repo public unless York explicitly decides to.
+
+## Enable attempt (2026-11-04, after the refresh push)
+
+The refreshed site is on `main` (`c4106d47862a22322ad15802fd6f0dc344e1352a` plus this note). Public URL checked after that push:
+
+- `https://yorkleung0512-ops.github.io/ai-dashboard/` → **HTTP 404**, GitHub Pages “Site not found”
+- Repo `has_pages` still **false**
+
+Pages was **not** turned on. This was **not** a plan-limit response. The GitHub App token that can push `main` cannot call the Pages API.
+
+Exact call:
+
+```
+POST /repos/yorkleung0512-ops/ai-dashboard/pages
+{"build_type":"legacy","source":{"branch":"main","path":"/"}}
+```
+
+Exact response:
+
+```
+HTTP 403
+X-Accepted-Github-Permissions: pages=write,administration=write
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pages/pages#create-a-apiname-pages-site","status":"403"}
+```
+
+`GET /repos/yorkleung0512-ops/ai-dashboard/pages` returned the same 403 message, with `X-Accepted-Github-Permissions: pages=read`.
+
+### York action
+
+1. Open https://github.com/yorkleung0512-ops/ai-dashboard/settings/pages (needs repo admin).
+2. Source: **Deploy from a branch** → branch **main** → folder **/ (root)** → Save.
+3. Wait for the first deploy, then open https://yorkleung0512-ops.github.io/ai-dashboard/ and expect 200.
+4. If GitHub then refuses because the repo is private, that is a **plan** limit (GitHub Pro, Team, or Enterprise for private Pages). The agent did not see that error, and did not change visibility. Making the repo public is York’s decision only.
