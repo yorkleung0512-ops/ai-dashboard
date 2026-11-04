@@ -1,0 +1,915 @@
+{
+  "sotMeta": {
+    "exportedAt": "2026-11-04T06:09:13.570514+00:00",
+    "workspaceCount": 4,
+    "projectCount": 5,
+    "todoCount": 7,
+    "openTaskCount": 7,
+    "blockerCount": 1,
+    "decisionCount": 28,
+    "linkCount": 23,
+    "envCount": 5,
+    "source": "agent_sync @ yorlio-staging (foqgydlgzjsdwclsbimu)",
+    "syncedBy": "grok-bot-executor",
+    "comparedTo": "2026-10-19T17:22:07.200961+00:00",
+    "pagesStatus": "404; repo has_pages=false",
+    "notes": [
+      "halo-kakak Supabase INACTIVE (live list_projects); SoT workspace metadata still ACTIVE_HEALTHY (stale)",
+      "Path A cutover complete; live yorlio.com; smoke HKD39 refunded",
+      "Open PR #25 demo DailyPerformanceChart awaiting merge",
+      "FB/IG drafts awaiting York publish",
+      "M365 Personal renew by 2026-11-09 UTC+8 if desired (ops note)"
+    ]
+  },
+  "projects": [
+    {
+      "id": "hk-dev",
+      "sotId": "f4e13560-fbc4-40ac-b4b2-3b78aceffe92",
+      "workspace": "growpath",
+      "name": "🌱 GrowPath HK dev",
+      "desc": "Supabase project currently INACTIVE; free-tier slot consideration",
+      "status": "archived",
+      "health": "unknown",
+      "priority": "low",
+      "rowVersion": 1,
+      "currentPhase": 1,
+      "stack": {
+        "frontend": "Lovable / React",
+        "backend": "Vercel",
+        "database": "INACTIVE",
+        "hosting": "paused",
+        "ai": "—"
+      },
+      "tools": [],
+      "latestSummary": "Supabase growpath-hk-dev is INACTIVE; kept in SoT for portfolio visibility. Supabase still INACTIVE",
+      "blockersCount": 0,
+      "metadataHighlights": {
+        "supabase_ref": "luegteavorqozhhgrgxd",
+        "supabase_status": "INACTIVE",
+        "supabase_status_live_2026_11_04": "INACTIVE"
+      }
+    },
+    {
+      "id": "household",
+      "sotId": "e77ed5b5-f8ab-4c2d-ba2e-8f9f40a5c9cc",
+      "workspace": "halo-kakak",
+      "name": "🏠 Halo Kakak household sync",
+      "desc": "Household schema on halo-kakak Supabase (currently INACTIVE / paused free-tier); Phase1 staging RLS still tracked",
+      "status": "active",
+      "health": "red",
+      "priority": "high",
+      "rowVersion": 1,
+      "currentPhase": 1,
+      "stack": {
+        "frontend": "React + Tailwind",
+        "backend": "Supabase Realtime",
+        "database": "yevqwospotfujiziegpz (INACTIVE)",
+        "hosting": "TBD",
+        "ai": "Halo-kakak"
+      },
+      "tools": [],
+      "latestSummary": "Seeded from Sync Expert: active Supabase; _phase1_sql_staging RLS gap tracked as blocker todo. Supabase yevqwospotfujiziegpz INACTIVE (paused for free-tier); York not chosen restore path yet",
+      "blockersCount": 1,
+      "metadataHighlights": {
+        "supabase_ref": "yevqwospotfujiziegpz",
+        "note": "_phase1_sql_staging RLS missing (anon writable)",
+        "supabase_status_live_2026_11_04": "INACTIVE"
+      }
+    },
+    {
+      "id": "main",
+      "sotId": "ebe1c8a4-ed61-475d-8960-b97e50ff0128",
+      "workspace": "yorlio",
+      "name": "📈 Yorlio main",
+      "desc": "Primary Yorlio workstream for cross-agent sync",
+      "status": "active",
+      "health": "green",
+      "priority": "high",
+      "rowVersion": 18,
+      "currentPhase": 1,
+      "stack": {
+        "frontend": "yorlio.com (live)",
+        "backend": "Fly yorlio-api",
+        "database": "Supabase agent_sync + prod",
+        "hosting": "CF Pages",
+        "ai": "Grok + Gemini"
+      },
+      "tools": [],
+      "latestSummary": "PR #24 merged: reverted #23 demo/dashboard chat portfolio figures. Production Pages should follow main back to pre-#23 demo sample book. PR #25 open: demo hist daily closes chart awaiting merge | FB/IG drafts awaiting York publish | Live smoke HKD39 refunded | Last merged PR #24",
+      "blockersCount": 0,
+      "metadataHighlights": {
+        "dashboard_url": "https://yorkleung0512-ops.github.io/ai-dashboard/",
+        "live_checkout_smoke": {
+          "pi": "pi_3UXbFAAMkz6JOIul2ZFamCX3",
+          "date": "2026-11-03",
+          "charge": "ch_3UXbFAAMkz6JOIul2qY0eMxE",
+          "refund": "re_3UXbFAAMkz6JOIul2VgwKrBD",
+          "result": "pass_then_refunded_db_free",
+          "session": "cs_live_a15rrqcKgTzDX13VCbzpy9A1M6M9PIeiACnJKrJ6WBVnyb4GQvGmI10Ywr",
+          "amount_hkd": 39,
+          "refund_status": "succeeded"
+        },
+        "demo_liner_chat": {
+          "pr": 25,
+          "kind": "hist_daily_closes",
+          "note": "qty x daily close; await york merge",
+          "agent": "bc-32516abc-568e-57a9-b3b6-95fbb1d0836d",
+          "pr_url": "https://github.com/yorkleung0512-ops/yorlio.com/pull/25",
+          "status": "pr_open",
+          "root_cause": "demo linear cost-to-price ramp"
+        },
+        "fb_draft_pending": {
+          "date": "2026-11-04",
+          "image": "/workspace/yorlio/fb-2026-11-04-edu.png",
+          "topic": "correlation",
+          "status": "awaiting_york_publish_ok",
+          "caption": "/workspace/yorlio/fb-caption-2026-11-04-edu.txt",
+          "platform": "facebook"
+        },
+        "ig_draft_pending": {
+          "date": "2026-11-04",
+          "image": "/workspace/yorlio/ig-first-wave/ig-post-2026-11-04-correlation-4x5.png",
+          "topic": "correlation",
+          "status": "awaiting_york_publish_ok",
+          "caption": "/workspace/yorlio/ig-first-wave/ig-post-2026-11-04-correlation.txt",
+          "platform": "instagram",
+          "aligned_fb": true
+        },
+        "last_merged_pr": 24,
+        "last_merge_sha": "18b28a2e1c45624b8c9021bdfc4a465705b31aa8"
+      }
+    },
+    {
+      "id": "path-a-self-host",
+      "sotId": "1ac8ce25-a5bf-47a2-92a1-2a0fd00f5ea7",
+      "workspace": "yorlio",
+      "name": "🚀 Path A self-host migration",
+      "desc": "Path A cutover complete; live yorlio.com via CF Pages + Fly; monetization / first paid customer next",
+      "status": "active",
+      "health": "green",
+      "priority": "high",
+      "rowVersion": 110,
+      "currentPhase": 2,
+      "stack": {
+        "frontend": "Vite React (Pages)",
+        "backend": "FastAPI / Fly",
+        "database": "prod vspiwsfrqdhfackhnfvl + staging foqgydlgzjsdwclsbimu",
+        "hosting": "CF Pages + Fly (live)",
+        "ai": "PM / Github Expert"
+      },
+      "tools": [],
+      "latestSummary": "Live Checkout smoke HK$39 PASS (refunded). Remaining: outreach/first paid customer; halo restore when quota; optional SEO/blog. Cutover day_of_complete_smoke_pass; live yorlio.com | Focus: yorlio.com, halo-kakak; paused: hk-paper-bot | Outreach for first paid customer; halo-kakak restore when quota; optional SEO CWV/canonical; blog backlog",
+      "blockersCount": 0,
+      "metadataHighlights": {
+        "fleet_focus": "yorlio_and_halo_kakak",
+        "apex_cutover": "done_2026-10-29",
+        "dayof_status": "day_of_complete_smoke_pass",
+        "cutover_mode": "day_of_complete",
+        "next_step": "Outreach for first paid customer; halo-kakak restore when quota; optional SEO CWV/canonical; blog backlog",
+        "hk_paper_status": "paused_until_york_reopens",
+        "york_priority_2026_11_03": {
+          "rule": "no_hk_paper_followups_until_york_reopens",
+          "focus": [
+            "yorlio.com",
+            "halo-kakak"
+          ],
+          "paused": [
+            "hk-paper-bot"
+          ],
+          "trading": "OpenD_Phase_C_routines_paused",
+          "source_ref": "t249u",
+          "reported_via": "grok_bot",
+          "decision_status": "accepted_with_t249u",
+          "reported_at_hkt": "2026-11-03 ~14:10"
+        },
+        "live_checkout_smoke": {
+          "amount": "HKD39",
+          "refund": "succeeded",
+          "status": "pass",
+          "db_tier": "free",
+          "refund_id": "re_3UXbFAAMkz6JOIul2VgwKrBD",
+          "reported_via": "grok_bot",
+          "reported_at_hkt": "2026-11-03"
+        },
+        "pr1_merged": true,
+        "android_play": "live_v5_1.0.4",
+        "pages_production_branch": "main",
+        "yorlio_prod_ref": "vspiwsfrqdhfackhnfvl",
+        "yorlio_prod_status": "created_active_healthy",
+        "post_cutover_focus": "monetization_first_revenue",
+        "monetization_kickoff": {
+          "focus": "first_paid_customer",
+          "status": "smoke_pass_await_first_paid_customer",
+          "tracks": [
+            "payment_path",
+            "pricing",
+            "outreach"
+          ],
+          "york_refs": [
+            "t222u",
+            "t222s1386"
+          ],
+          "live_smoke": "pass_hkd39_refunded",
+          "decision_id": "aad63650-67d7-413f-bef1-d1f4153526b3",
+          "payment_audit": {
+            "pmc": "pmc_1UQRYVAMkz6JOIulBpGf0Hit",
+            "amex": "blocked_in_code",
+            "mode": "payment_one_time",
+            "blocker": "no_live_checkout_session_needs_york_smoke",
+            "executor": "grok-bot-executor",
+            "audited_by": "payment_expert",
+            "google_pay": "off",
+            "price_book": {
+              "CNY": [
+                35,
+                350
+              ],
+              "EUR": [
+                4.49,
+                44.9
+              ],
+              "GBP": [
+                3.99,
+                39.9
+              ],
+              "HKD": [
+                39,
+                390
+              ],
+              "JPY": [
+                750,
+                7500
+              ],
+              "TWD": [
+                149,
+                1490
+              ],
+              "USD": [
+                4.99,
+                49.9
+              ]
+            },
+            "pricing_api": "200_offer_active",
+            "webhook_probe": "400_missing_sig",
+            "products_prices": "empty_ok_price_data",
+            "create_session_no_jwt": "401"
+          },
+          "updated_at_hkt": "2026-11-03 ~15:12",
+          "recommended_offer": "Pro Monthly HKD39 (or USD4.99)",
+          "executor_report_at_hkt": "2026-10-30 ~02:16",
+          "do_not_create_stripe_catalog": true
+        }
+      }
+    },
+    {
+      "id": "sot-dashboard",
+      "sotId": "c1df9973-2375-4679-94d9-6b76772b185a",
+      "workspace": "agent-meta",
+      "name": "⚡ Agent Sync + Dashboard",
+      "desc": "agent_sync schema on yorlio-staging; GitHub Pages command center",
+      "status": "active",
+      "health": "green",
+      "priority": "high",
+      "rowVersion": 4,
+      "currentPhase": 1,
+      "stack": {
+        "frontend": "GitHub Pages (404 until re-enabled)",
+        "backend": "MCP SQL",
+        "database": "agent_sync",
+        "hosting": "github.io",
+        "ai": "Sync Expert / Grok Bot"
+      },
+      "tools": [],
+      "latestSummary": "Notion Hub Projects PRJ-002–007 filled from ai-dashboard DEFAULT_DATA + Agent Sync (no invent). GitHub Pages currently 404; has_pages=false — needs re-enable after refresh push",
+      "blockersCount": 0,
+      "metadataHighlights": {
+        "supabase_ref": "foqgydlgzjsdwclsbimu",
+        "dashboard_url": "https://yorkleung0512-ops.github.io/ai-dashboard/",
+        "notion_hub_url": "https://app.notion.com/p/4079f1d4b0c3818b8bd1f9a53ba2fbb5",
+        "supabase_status_live_2026_11_04": "ACTIVE_HEALTHY"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "c168cd23-0ee9-4d2b-970a-fcca09f3a62e",
+      "projectId": "household",
+      "title": "Enable RLS on _phase1_sql_staging",
+      "body": "halo-kakak table _phase1_sql_staging was observed without RLS (anon key could read/write). Harden ASAP.",
+      "status": "todo",
+      "sotStatus": "open",
+      "isBlocker": true,
+      "priority": "critical",
+      "aiTool": "supabase-sync-expert",
+      "blockedReason": "Table still missing RLS per Sync Expert review"
+    },
+    {
+      "id": "f5ac9b69-a87a-4cb5-9cf0-e7476e7784b1",
+      "projectId": "path-a-self-host",
+      "title": "Monetization sprint: first paid customer (payment path / pricing / outreach)",
+      "body": "Payment Expert audit: path ready except live Checkout Session never created. Blocker=York login + real-card smoke (charge+optional refund). Offer=Pro Monthly HK$39 / Yearly HK$390 via price_data. Outreach pack drafted for Marketing. Cite t222u/t222s1386.\n[PM 2026-11-03] Live smoke PASS; remaining = first real paid customer + outreach.",
+      "status": "in-progress",
+      "sotStatus": "in_progress",
+      "isBlocker": false,
+      "priority": "high",
+      "aiTool": "585daf5e-6ce1-4e3f-828c-ee2759eb47d6",
+      "blockedReason": ""
+    },
+    {
+      "id": "1213d181-26af-4857-800f-60f4cb0dac7b",
+      "projectId": "path-a-self-host",
+      "title": "Outreach 3-day: 5–10 HK/Asia early adopters for Pro HK$39",
+      "body": "No mass spam. Templates in Grok monetization report (Cantonese+EN). Targets: existing free prod users, HK retail/FIRE communities, York network. Run after or in parallel with smoke if York wants soft asks first.",
+      "status": "todo",
+      "sotStatus": "open",
+      "isBlocker": false,
+      "priority": "high",
+      "aiTool": "grok-bot-executor",
+      "blockedReason": ""
+    },
+    {
+      "id": "8e4ea85a-8631-4ffd-ae79-c78e7bb9e692",
+      "projectId": "household",
+      "title": "HK-OFFLINE-002 | Apply verified migration candidate and prepare PR",
+      "body": "目標：承接 HK-OFFLINE-001 已審核並由 York 本機隔離驗證的 migration-only 候選。先只讀核對目標分支及指定原始檔；取得獨立批准後，才建立 branch、套用候選及建立 PR。只改 src/lib/offlineQueue.js；不改 flushQueue、公開 API、scope、ID、dependencies、凍結測試；不修 T9/T12、不合併、不部署、不修改產品資料庫、不呼叫付費 agent。若來源偏離固定 commit 或候選內容有任何改動，停止沿用舊測試證據，先審核及重新驗證。完成條件：PR 只有指定 migration diff，提交候選 hash 核對及驗證證據，明確標示剩餘 T9/T12 與異常 V2 相容性界線，PR 保持未合併。此任務建立不授權任何 GitHub 寫入或啟動 agent。",
+      "status": "todo",
+      "sotStatus": "open",
+      "isBlocker": false,
+      "priority": "high",
+      "aiTool": "perplexity",
+      "blockedReason": ""
+    },
+    {
+      "id": "26bde846-a663-4694-adfb-51ce16169283",
+      "projectId": "sot-dashboard",
+      "title": "Keep agent_sync SoT current for all bots",
+      "body": "Bots must follow Agent Sync Read-Write skill: read before work, write_log after. Gemini has no service_role — Sync Expert relays snapshots.",
+      "status": "in-progress",
+      "sotStatus": "in_progress",
+      "isBlocker": false,
+      "priority": "high",
+      "aiTool": "supabase-sync-expert",
+      "blockedReason": ""
+    },
+    {
+      "id": "14bc66af-ad8e-4b57-842b-63ac9a4975c5",
+      "projectId": "main",
+      "title": "Notion Decision Draft provisional defaults D1–D3",
+      "body": "Draft written; stay 未確認 until York Approved.",
+      "status": "in-progress",
+      "sotStatus": "in_progress",
+      "isBlocker": false,
+      "priority": "medium",
+      "aiTool": "grok-bot",
+      "blockedReason": ""
+    },
+    {
+      "id": "da71b99d-3ba5-4da0-a391-0a266ea458cd",
+      "projectId": "sot-dashboard",
+      "title": "AS-GH-CONN-20261025-2123 | Github Expert direct central connection test",
+      "body": "接收方須喺 Github Expert 自己嘅工作環境使用既有獲授權連線，直接讀本任務 metadata.challenge、Agent Sync 專案目前 row_version 及 agent_identity_aliases、映射 artifact 122e923a-572f-42f3-a09e-769f63d18ffd。記錄實際讀取時間、版本、canonical_id、display_name、aliases、challenge、test todo ID、映射 artifact ID、非敏感連線方式及可用嘅執行環境證據。經接收方寫入審批後，新增結果 artifact 與 write_log，關聯本任務；只可寫測試結果及審計紀錄，不改產品、原始映射、任務狀態或派工開關。讀取失敗須如實記錄錯誤，不索取或輸出憑證。不從協調者文字複製答案冒稱直接讀取；不能連線就報 blocked。協調者另次回讀後才驗收；source_agent 標記或 challenge 匹配本身不證明獨立認證身份。",
+      "status": "todo",
+      "sotStatus": "open",
+      "isBlocker": false,
+      "priority": "medium",
+      "aiTool": "b97169db-674e-4eaa-9018-246daf4f880f",
+      "blockedReason": ""
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dea8e7c2-7535-419e-8fae-47ccdf31e950",
+      "projectId": "path-a-self-host",
+      "title": "Priority 2026-11-03: Yorlio + halo-kakak; pause hk-paper",
+      "decision": "Pause hk-paper-bot. Focus Yorlio.com and halo-kakak first. Trading Expert OpenD/Phase C routines paused. No hk-paper follow-ups until York reopens.",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-11-03T06:11:50.535772+00:00"
+    },
+    {
+      "id": "aad63650-67d7-413f-bef1-d1f4153526b3",
+      "projectId": "path-a-self-host",
+      "title": "Monetization sprint: first paid customer",
+      "decision": "Prioritize Yorlio first revenue via payment path, pricing, and outreach.",
+      "status": "accepted",
+      "agent": "grok-bot",
+      "decidedAt": "2026-10-29T18:14:38.549958+00:00"
+    },
+    {
+      "id": "6e21eb43-3e3b-49b0-88c4-ca947f2ccc72",
+      "projectId": "path-a-self-host",
+      "title": "admin-panel-missing-prod-role",
+      "decision": "Admin panel exists in Pages deploy; prod users lack role=admin so nav link hidden",
+      "status": "accepted",
+      "agent": "grok-bot-executor",
+      "decidedAt": "2026-10-29T09:00:17.724131+00:00"
+    },
+    {
+      "id": "90d3c7ca-f1c7-4782-8f70-822221cc1347",
+      "projectId": "path-a-self-host",
+      "title": "Path A apex DNS + live Stripe go",
+      "decision": "York authorized execute apex DNS cut (Atoms→Cloudflare Pages) and live Stripe keys/webhook now.",
+      "status": "accepted",
+      "agent": "grok-bot",
+      "decidedAt": "2026-10-29T07:19:30.528642+00:00"
+    },
+    {
+      "id": "85f95759-59be-4ec0-9610-237ee5a3ea45",
+      "projectId": "path-a-self-host",
+      "title": "Day-of: continue after Fly healthy; apex later today",
+      "decision": "After yorlio-api /health 200, proceed Pages YORLIO_API_ORIGIN→https://yorlio-api.fly.dev. Apex DNS cut later today when York gives green light — do not force 14:00–15:30 backup window and do not hold the whole cutover.",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-29T02:34:19.960123+00:00"
+    },
+    {
+      "id": "7016be42-f86b-4c7b-9927-0bbbb3f4124b",
+      "projectId": "path-a-self-host",
+      "title": "Pause halo-kakak to free slot for yorlio-prod",
+      "decision": "York authorized pause halo-kakak (yevqwospotfujiziegpz) then create yorlio-prod; restore halo-kakak later when capacity allows.",
+      "status": "accepted",
+      "agent": "grok-bot",
+      "decidedAt": "2026-10-28T12:00:33.280708+00:00"
+    },
+    {
+      "id": "5d05afca-9920-41fc-a8a7-0382ee2bf062",
+      "projectId": "path-a-self-host",
+      "title": "Path A prod DB: create Singapore yorlio-prod",
+      "decision": "York chose create empty yorlio-prod in ap-southeast-1 tonight for 2026-10-29 cutover; independent DATABASE_URL required.",
+      "status": "accepted",
+      "agent": "grok-bot",
+      "decidedAt": "2026-10-28T10:38:33.175669+00:00"
+    },
+    {
+      "id": "1b7da6cf-49dc-43e0-981d-5234c6b8dec3",
+      "projectId": "main",
+      "title": "Operating mode: Grok builder + Perplexity planner",
+      "decision": "York 2026-10-28: Grok Bot builds Yorlio MVP with Perplexity as planner; escalate only for major change or approval (merge, Approved, Actions, apex DNS, live Stripe, MVP scope change). Provisional Draft defaults D1–D3 may proceed as reversible.",
+      "status": "accepted",
+      "agent": "grok-bot",
+      "decidedAt": "2026-10-28T09:12:40.958162+00:00"
+    },
+    {
+      "id": "131b3f18-9cf7-473c-a577-8c1b1b9c5291",
+      "projectId": "path-a-self-host",
+      "title": "Day-of window: 2026-10-29 09:00-10:30 HKT",
+      "decision": "York confirmed primary cutover window 09:00-10:30 HKT on 2026-10-29; backup 14:00 not used. Github executes in that window; Android verify at 09:00; Grok Bot kickoff aligned.",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-28T08:05:21.050003+00:00"
+    },
+    {
+      "id": "20281304-2f6e-4277-b815-35f4c580b49a",
+      "projectId": "path-a-self-host",
+      "title": "Cutover window 09:00-10:30 HKT on 2026-10-29",
+      "decision": "Use primary window 09:00-10:30 HKT; backup 14:00-15:30 not selected.",
+      "status": "accepted",
+      "agent": "585daf5e-6ce1-4e3f-828c-ee2759eb47d6",
+      "decidedAt": "2026-10-28T08:05:02.675552+00:00"
+    },
+    {
+      "id": "81d797ec-5d61-4e1d-b135-e8e843b738c5",
+      "projectId": "path-a-self-host",
+      "title": "York GO cutover 2026-10-29",
+      "decision": "Authorize Path A apex/prod cutover on 2026-10-29 (UTC+8). DNS and live Stripe only on that day per runbook; 2026-10-28 remains prep-only.",
+      "status": "accepted",
+      "agent": "585daf5e-6ce1-4e3f-828c-ee2759eb47d6",
+      "decidedAt": "2026-10-28T08:01:59.202301+00:00"
+    },
+    {
+      "id": "59e687ec-33e4-4cfa-8eba-445bc4240147",
+      "projectId": "path-a-self-host",
+      "title": "Cutover prep without DNS (York 2026-10-28)",
+      "decision": "Authorize Path A cutover preparation now; do NOT change apex DNS or enable live Stripe until York says go + date.",
+      "status": "accepted",
+      "agent": "585daf5e-6ce1-4e3f-828c-ee2759eb47d6",
+      "decidedAt": "2026-10-28T07:45:04.22466+00:00"
+    },
+    {
+      "id": "8987f17f-d5f3-43a7-82f0-3996d7f577e1",
+      "projectId": "path-a-self-host",
+      "title": "Landing owner: Cursor only; freeze Gemini",
+      "decision": "York 2026-10-28: freeze Gemini for Yorlio landing/frontend improvements; sole owner channel is Cursor (PRs to main). Grok Bot fleet continues Path A infra/cutover via Agent Sync; do not start parallel Gemini landing edits.",
+      "status": "accepted",
+      "agent": "585daf5e-6ce1-4e3f-828c-ee2759eb47d6",
+      "decidedAt": "2026-10-28T07:22:38.543073+00:00"
+    },
+    {
+      "id": "215aa022-38a1-4936-a915-652a181c5e00",
+      "projectId": "path-a-self-host",
+      "title": "staging_stripe_checkout_smoke = pass",
+      "decision": "Payment Expert reported staging Stripe test Checkout smoke pass. Hard gate cleared. Still no live keys, no PR #1 merge, no apex DNS until York explicitly approves cutover.",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-24T13:20:53.93539+00:00"
+    },
+    {
+      "id": "0016c3e7-d80a-4dc8-be7b-d92f94d6fff8",
+      "projectId": "path-a-self-host",
+      "title": "Start pre-cutover: Stripe test Checkout",
+      "decision": "York approved starting staging Stripe test Product/Price/Checkout smoke with Payment Expert 1:1. No live keys, no PR #1 merge, no apex DNS.",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-24T06:44:40.355185+00:00"
+    },
+    {
+      "id": "6a410b9c-e8ce-4ad5-b477-1d72b760dd67",
+      "projectId": "path-a-self-host",
+      "title": "York asked prod cutover conditions",
+      "decision": "York chose to review prod cutover gates before further work. Standing: no PR #1 merge and no apex DNS until explicit go. Pre-cutover recommended: Stripe test Checkout smoke on staging. Cutover day: prod deploy, apex DNS, live Stripe keys+webhook, prod assetlinks, remove prod noindex, GSC/sitemap/canonical, prod E2E.",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-24T05:08:12.140424+00:00"
+    },
+    {
+      "id": "296332c5-d371-4a75-8343-a1bac593e0c6",
+      "projectId": "path-a-self-host",
+      "title": "Merge PR #4 assetlinks",
+      "decision": "York approved merge of PR #4. Merged as 5b02b7f. staging /.well-known/assetlinks.json is 200 application/json with com.yorlio.myapp + SHA. PR #1 and apex remain deferred.",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-21T18:46:10.267871+00:00"
+    },
+    {
+      "id": "62f72cd3-0053-49b3-a1dd-8f65aa5491f8",
+      "projectId": "path-a-self-host",
+      "title": "Staging assetlinks.json verified",
+      "decision": "https://staging.yorlio.com/.well-known/assetlinks.json returns 200 application/json; valid Digital Asset Links for com.yorlio.myapp (PR #4 / 5b02b7f). Apex still deferred.",
+      "status": "accepted",
+      "agent": "6c381a01-7812-410b-b2d3-dc10815cf393",
+      "decidedAt": "2026-10-21T18:45:04.557638+00:00"
+    },
+    {
+      "id": "bcf9bbbc-59c9-4928-af63-b54bfba5e288",
+      "projectId": "path-a-self-host",
+      "title": "Next priority: assetlinks SHA-256",
+      "decision": "York chose assetlinks next. Paste Play App Signing SHA-256 in Android Expert 1:1; Android+Github open separate PR for /.well-known/assetlinks.json on Pages. No PR #1 merge, no apex DNS.",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-21T04:23:06.250297+00:00"
+    },
+    {
+      "id": "81de45e4-71f4-41d2-9aef-7098d864db36",
+      "projectId": "path-a-self-host",
+      "title": "Staging HTML meta noindex verified",
+      "decision": "PR #3 (9a261f3) live on staging.yorlio.com: HTML robots/googlebot meta = noindex,nofollow matches X-Robots-Tag; canonical stripped on checked paths.",
+      "status": "accepted",
+      "agent": "6c381a01-7812-410b-b2d3-dc10815cf393",
+      "decidedAt": "2026-10-21T04:07:04.889194+00:00"
+    },
+    {
+      "id": "9a6195a2-11fe-4ae6-aadd-b339575771d2",
+      "projectId": "path-a-self-host",
+      "title": "Merge PR #3 staging HTML meta noindex",
+      "decision": "Merge https://github.com/yorkleung0512-ops/yorlio.com/pull/3 into self-host/m1-readiness. Staging HTML robots → noindex,nofollow; prod unchanged.",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-21T04:04:47.401957+00:00"
+    },
+    {
+      "id": "e2560ffe-5bad-47e3-a656-b6c59887c5af",
+      "projectId": "path-a-self-host",
+      "title": "Staging email: wire Resend or SMTP",
+      "decision": "Formally configure staging Resend/SMTP secrets (RESEND_API_KEY or SMTP). No temporary DB email_verified bypass for E2E.",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-21T03:37:33.628631+00:00"
+    },
+    {
+      "id": "6a6cbea2-81ec-4f57-9d61-d750883cf03f",
+      "projectId": "path-a-self-host",
+      "title": "Merge PR #2 and redeploy staging",
+      "decision": "Merge https://github.com/yorkleung0512-ops/yorlio.com/pull/2 into self-host/m1-readiness and redeploy yorlio-api-staging. No PR #1 / apex DNS.",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-20T18:49:06.213864+00:00"
+    },
+    {
+      "id": "cc5431d6-0ac6-470e-aa72-50549c56cf0b",
+      "projectId": "path-a-self-host",
+      "title": "Atoms→staging migrate scope",
+      "decision": "migrate-all: all 4 Atoms users + related profiles/holdings into yorlio-staging; keep York admin; skip Stripe IDs",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-20T14:28:15.10004+00:00"
+    },
+    {
+      "id": "f5c3056a-4efe-4f02-b4d0-74985a527d77",
+      "projectId": "sot-dashboard",
+      "title": "agent_sync lives on yorlio-staging",
+      "decision": "Use yorlio-staging (foqgydlgzjsdwclsbimu) schema agent_sync as cross-agent SoT; dedicated free project blocked by 2-project free limit.",
+      "status": "accepted",
+      "agent": "supabase-sync-expert",
+      "decidedAt": "2026-10-19T17:22:01.430304+00:00"
+    },
+    {
+      "id": "f62800bc-d1ec-466b-94fa-f28cb08d0f8a",
+      "projectId": "path-a-self-host",
+      "title": "Next step: hang staging.yorlio.com",
+      "decision": "Hang staging.yorlio.com with noindex; defer assetlinks; no PR #1 merge; no apex DNS change; staging Stripe stays test-only",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-19T14:44:01.858124+00:00"
+    },
+    {
+      "id": "d2c5c4f1-4236-4c30-b4fb-82910d0f1c56",
+      "projectId": "path-a-self-host",
+      "title": "Stripe account",
+      "decision": "KEEP Limited live acct_1UQRXzAMkz6JOIul; staging stays test; live keys/webhook only at cutover",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-19T13:10:22.610372+00:00"
+    },
+    {
+      "id": "4ea86351-dd2c-4d5c-98ea-f13b601b0342",
+      "projectId": "path-a-self-host",
+      "title": "Leave Atoms → Path A self-host",
+      "decision": "Path A: Vite React + FastAPI + Postgres; Atoms frozen after push to GitHub main",
+      "status": "accepted",
+      "agent": "02b3a312-8092-47a1-ad4c-d6025b870ef8",
+      "decidedAt": "2026-10-19T13:10:22.610372+00:00"
+    }
+  ],
+  "links": [
+    {
+      "id": "7993a565-ba60-4f07-b634-b6bc5fabe606",
+      "projectId": "sot-dashboard",
+      "label": "York AI Projects Command Center",
+      "url": "https://yorkleung0512-ops.github.io/ai-dashboard/",
+      "linkType": "dashboard"
+    },
+    {
+      "id": "2e47a67b-17bb-4f63-bed4-b8c3c3778c7f",
+      "projectId": "main",
+      "label": "FB edu concentration 2026-10-28",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02EphRNWAEHpYCoJECCWojmt4EcY5nNxXmJMkwkEMTjfjVaYMbQ8yLB9DLG7k7kZr9l&id=61594024179639",
+      "linkType": "other"
+    },
+    {
+      "id": "b4d65dfe-238c-4e91-8d5e-2b40605fe455",
+      "projectId": "main",
+      "label": "FB edu DCA 2026-10-26",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02CjajY3EsD1hTh9EqizczHXyYVMqwSeimZXA69U3qwJX5xEtontpBG1XVyRwz8Swsl&id=61594024179639",
+      "linkType": "other"
+    },
+    {
+      "id": "bb2cfad0-730a-446f-b003-b2f3a1f4ed3f",
+      "projectId": "main",
+      "label": "FB edu drawdown 2026-10-21",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid032Cskp62PJDhgsScYxeMcynFaMdNQr12QHtpKaNMWbPdQka24Lcr2cajV6djqaJANl&id=61594024179639",
+      "linkType": "other"
+    },
+    {
+      "id": "16c27976-8f1c-4aa8-9497-ab783ea545f4",
+      "projectId": "main",
+      "label": "FB edu saving_rate 2026-11-02",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0fFGS7eUzA83CYsGGCxbcUAzDzhUA2w5Q6fbgVYGGwfF1ViXRAtycb4YP7jKMFazJl&id=61594024179639",
+      "linkType": "other"
+    },
+    {
+      "id": "c32a01b2-cba5-43d9-93ea-e8d6dfcce67c",
+      "projectId": "main",
+      "label": "FB edu yearend checklist 2026-10-30",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0Y4C2aFK5gL6SiriYmphS7tEKuZ8AsPxX7qHr9sz2Hg9xUPVhKnafLyQrVreRGtfJl&id=61594024179639",
+      "linkType": "other"
+    },
+    {
+      "id": "d16b0522-9729-499b-9aa5-eb900950c397",
+      "projectId": "main",
+      "label": "IG edu concentration 2026-10-28",
+      "url": "https://www.instagram.com/p/DfB0YeAG24r/",
+      "linkType": "other"
+    },
+    {
+      "id": "1b5dd5c6-b8a3-49c1-b3f9-0c7a47488b79",
+      "projectId": "main",
+      "label": "IG edu DCA 2026-10-26",
+      "url": "https://www.instagram.com/p/De8lNWnG5Ux/",
+      "linkType": "other"
+    },
+    {
+      "id": "e0e2aa23-b513-4526-accc-ee94ce6b2560",
+      "projectId": "main",
+      "label": "IG edu drawdown 2026-10-21",
+      "url": "https://www.instagram.com/p/DevdKJ7GeVT/",
+      "linkType": "other"
+    },
+    {
+      "id": "26f11fe6-693b-4f68-92b1-0003fe0175d2",
+      "projectId": "main",
+      "label": "IG edu saving_rate 2026-11-02",
+      "url": "https://www.instagram.com/p/DfRNcjSmzAU/",
+      "linkType": "other"
+    },
+    {
+      "id": "0918eb4f-d3c8-40d5-8d02-d8632b0c09bc",
+      "projectId": "main",
+      "label": "IG edu yearend checklist 2026-10-30",
+      "url": "https://www.instagram.com/p/DfG4TcWlOb_/",
+      "linkType": "other"
+    },
+    {
+      "id": "e20819ba-9536-4e9e-8574-096dba558741",
+      "projectId": "main",
+      "label": "PR #16 HKD base currency fallback (unmerged)",
+      "url": "https://github.com/yorkleung0512-ops/yorlio.com/pull/16",
+      "linkType": "github"
+    },
+    {
+      "id": "e5b4675e-82cd-49d0-9f73-6e15373da482",
+      "projectId": "main",
+      "label": "PR #17 D2 holding unit_price (unmerged)",
+      "url": "https://github.com/yorkleung0512-ops/yorlio.com/pull/17",
+      "linkType": "github"
+    },
+    {
+      "id": "27731a18-4b2f-4385-9a23-214f6279eec5",
+      "projectId": "main",
+      "label": "PR #18 AI insights portfolio figures (unmerged)",
+      "url": "https://github.com/yorkleung0512-ops/yorlio.com/pull/18",
+      "linkType": "github"
+    },
+    {
+      "id": "96b1ec75-20c2-4f05-b41a-ab12866d0658",
+      "projectId": "main",
+      "label": "York AI Projects Command Center",
+      "url": "https://yorkleung0512-ops.github.io/ai-dashboard/",
+      "linkType": "dashboard"
+    },
+    {
+      "id": "2eb915f7-2d4b-4614-a13b-7376420ecf43",
+      "projectId": "path-a-self-host",
+      "label": "Fly API staging",
+      "url": "https://yorlio-api-staging.fly.dev",
+      "linkType": "deploy"
+    },
+    {
+      "id": "bd72e5bc-4364-47bb-b293-737f8e4e0f1d",
+      "projectId": "path-a-self-host",
+      "label": "GitHub repo",
+      "url": "https://github.com/yorkleung0512-ops/yorlio.com",
+      "linkType": "github"
+    },
+    {
+      "id": "67375d08-905d-406f-a6b4-e4119ec2c26c",
+      "projectId": "path-a-self-host",
+      "label": "Pages staging",
+      "url": "https://yorlio-com.pages.dev",
+      "linkType": "deploy"
+    },
+    {
+      "id": "2019c35d-c227-49ff-8eb7-58fb96e117f2",
+      "projectId": "path-a-self-host",
+      "label": "PR #1 self-host/m1-readiness",
+      "url": "https://github.com/yorkleung0512-ops/yorlio.com/pull/1",
+      "linkType": "github"
+    },
+    {
+      "id": "941388c8-6c60-41bb-b5de-da4f33ac1554",
+      "projectId": "path-a-self-host",
+      "label": "PR #19 landing redesign",
+      "url": "https://github.com/yorkleung0512-ops/yorlio.com/pull/19",
+      "linkType": "github"
+    },
+    {
+      "id": "5267a771-793b-4be8-b904-d4d03f2885b7",
+      "projectId": "path-a-self-host",
+      "label": "PR #2 asyncpg statement_cache + login effective_plan",
+      "url": "https://github.com/yorkleung0512-ops/yorlio.com/pull/2",
+      "linkType": "github"
+    },
+    {
+      "id": "58cade9d-4390-4a34-a9e7-ee7ba7199b9b",
+      "projectId": "path-a-self-host",
+      "label": "PR #4 assetlinks.json",
+      "url": "https://github.com/yorkleung0512-ops/yorlio.com/pull/4",
+      "linkType": "github"
+    },
+    {
+      "id": "421a146a-0be5-4487-a686-5a2f9d716d8d",
+      "projectId": "path-a-self-host",
+      "label": "staging.yorlio.com",
+      "url": "https://staging.yorlio.com",
+      "linkType": "deploy"
+    }
+  ],
+  "environments": [
+    {
+      "id": "0b3988c8-7159-49e7-9008-5f862c903ff7",
+      "projectId": "path-a-self-host",
+      "name": "fly-api-prod",
+      "kind": "production",
+      "provider": "fly",
+      "url": "https://yorlio-api.fly.dev",
+      "health": "healthy",
+      "secretsStatus": {
+        "STRIPE_SECRET_KEY": {
+          "present": true,
+          "needed_by": "Checkout live"
+        },
+        "STRIPE_WEBHOOK_SECRET": {
+          "present": true,
+          "needed_by": "we_1UVnsmAMkz6JOIul7oovpy1e"
+        },
+        "STRIPE_PAYMENT_METHOD_CONFIGURATION_ID": {
+          "present": true,
+          "value_ref": "pmc_1UQRYVAMkz6JOIulBpGf0Hit"
+        }
+      }
+    },
+    {
+      "id": "90f396f2-da86-4a47-886f-e4239c691bb4",
+      "projectId": "path-a-self-host",
+      "name": "fly-api-staging",
+      "kind": "staging",
+      "provider": "fly",
+      "url": "https://yorlio-api-staging.fly.dev",
+      "health": "healthy",
+      "secretsStatus": {
+        "note": {
+          "present": true,
+          "needed_by": "status-only; no secret values stored"
+        },
+        "FLY_API_TOKEN": {
+          "present": true,
+          "needed_by": "flyctl deploy on box; value not stored in agent_sync"
+        },
+        "RESEND_API_KEY": {
+          "present": true,
+          "needed_by": "verification/password-reset email"
+        },
+        "RESEND_FROM_EMAIL": {
+          "present": true,
+          "needed_by": "from admin@yorlio.com"
+        }
+      }
+    },
+    {
+      "id": "c101b0f7-ec9e-4e44-b5e6-8a5c69d1e927",
+      "projectId": "path-a-self-host",
+      "name": "pages-staging",
+      "kind": "staging",
+      "provider": "cloudflare-pages",
+      "url": "https://staging.yorlio.com",
+      "health": "healthy",
+      "secretsStatus": {
+        "GOOGLE_OAUTH": {
+          "present": true,
+          "needed_by": "staging login; redirect URIs configured"
+        },
+        "YORLIO_API_ORIGIN": {
+          "present": true,
+          "needed_by": "Pages Function /api proxy"
+        }
+      }
+    },
+    {
+      "id": "0040495f-a915-4ef1-a30b-03d30397ec85",
+      "projectId": "path-a-self-host",
+      "name": "supabase-prod",
+      "kind": "production",
+      "provider": "supabase",
+      "url": "https://vspiwsfrqdhfackhnfvl.supabase.co",
+      "health": "healthy",
+      "secretsStatus": {
+        "anon": {
+          "present": false,
+          "needed_by": "client if used; value not stored"
+        },
+        "DATABASE_URL": {
+          "verify": "await_dashboard_login_then_host_must_contain_vspiws",
+          "present": true,
+          "needed_by": "Fly yorlio-api prod"
+        },
+        "service_role": {
+          "present": false,
+          "needed_by": "server only if needed; value not stored"
+        },
+        "SUPABASE_DASHBOARD_LOGIN": {
+          "verify": "awaiting_york_secure_form",
+          "present": false,
+          "needed_by": "Sync Expert Connect/URI verify; vault 1784292 invalid"
+        }
+      }
+    },
+    {
+      "id": "a4c080fe-2796-4307-89eb-a9bbbf86a769",
+      "projectId": "path-a-self-host",
+      "name": "supabase-staging",
+      "kind": "staging",
+      "provider": "supabase",
+      "url": null,
+      "health": "healthy",
+      "secretsStatus": {
+        "anon": {
+          "present": true,
+          "needed_by": "client; not for agent writes"
+        },
+        "service_role": {
+          "present": true,
+          "needed_by": "agent_sync + product"
+        }
+      }
+    }
+  ]
+}
