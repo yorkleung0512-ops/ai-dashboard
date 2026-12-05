@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>York's AI Projects & Toolchain Command Center</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 引入 Supabase JS SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = { darkMode: 'class' }
@@ -72,6 +71,35 @@
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
         <button id="btnCancelConfig" type="button" class="px-3 py-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs">取消</button>
         <button id="btnSaveConfig" type="button" class="px-3.5 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">儲存並連接 Supabase</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 編輯專案連結 Modal -->
+  <div id="editLinksModal" style="display: none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
+        <h3 id="editLinksTitle" class="text-sm font-bold text-slate-900 dark:text-white">🔗 編輯專案連結與 Repo</h3>
+        <button id="btnCloseEditLinks" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-base font-bold p-1">✕</button>
+      </div>
+      <input id="editLinksProjId" type="hidden" />
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-500 dark:text-slate-400 mb-1">🌐 Production URL</label>
+          <input id="editProdUrl" type="url" placeholder="https://your-app.pages.dev/" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white mono">
+        </div>
+        <div>
+          <label class="block text-slate-500 dark:text-slate-400 mb-1">🧪 Testing / Preview URL</label>
+          <input id="editTestUrl" type="url" placeholder="https://staging-or-preview.url/" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white mono">
+        </div>
+        <div>
+          <label class="block text-slate-500 dark:text-slate-400 mb-1">🐙 GitHub Repo (owner/repo 或完整網址)</label>
+          <input id="editGithubRepo" type="text" placeholder="yorkleung0512-ops/repo-name" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white mono">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <button id="btnCancelEditLinks" type="button" class="px-3 py-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs">取消</button>
+        <button id="btnSaveEditLinks" type="button" class="px-4 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">儲存並同步</button>
       </div>
     </div>
   </div>
@@ -436,7 +464,6 @@ const DEFAULT_DATA = {
   ]
 };
 
-// 健壯資料清理函數：防止任何缺失或損壞欄位引發致命渲染中斷，並自動合併新增的預設專案
 function sanitizeState(data) {
   if (!data || typeof data !== 'object') return DEFAULT_DATA;
   const rawProjects = Array.isArray(data.projects) && data.projects.length > 0 ? data.projects : DEFAULT_DATA.projects;
@@ -465,7 +492,6 @@ function sanitizeState(data) {
     };
   });
 
-  // 自動確保新增的預設專案（如兩款手機遊戲）若尚未存在於遠端狀態中也會一併補入
   DEFAULT_DATA.projects.forEach(defProj => {
     if (!cleanProjects.some(cp => cp.id === defProj.id)) {
       cleanProjects.push(defProj);
@@ -492,8 +518,7 @@ function sanitizeState(data) {
   return { projects: cleanProjects, tasks: cleanTasks };
 }
 
-// 升級 Storage Key 以確保載入最新專案陣列
-const STORAGE_KEY = 'york_ai_dashboard_master_v2';
+const STORAGE_KEY = 'york_ai_dashboard_master_v3';
 let state = DEFAULT_DATA;
 try {
   const local = localStorage.getItem(STORAGE_KEY);
@@ -633,6 +658,20 @@ function openConfigModal() {
 }
 function closeConfigModal() {
   document.getElementById('configModal').style.display = 'none';
+}
+
+function openEditLinksModal(projId) {
+  const proj = (state.projects || []).find(p => p.id === projId);
+  if (!proj) return;
+  document.getElementById('editLinksProjId').value = proj.id;
+  document.getElementById('editLinksTitle').innerText = `🔗 編輯連結：${proj.name}`;
+  document.getElementById('editProdUrl').value = proj.prodUrl || '';
+  document.getElementById('editTestUrl').value = proj.testUrl || '';
+  document.getElementById('editGithubRepo').value = proj.githubRepo || '';
+  document.getElementById('editLinksModal').style.display = 'flex';
+}
+function closeEditLinksModal() {
+  document.getElementById('editLinksModal').style.display = 'none';
 }
 
 function openAddProjectModal() {
@@ -822,7 +861,6 @@ function render() {
     const pGrid = document.getElementById('projectGrid');
     if (pGrid) {
       pGrid.innerHTML = (state.projects || []).map(p => {
-        const pct = getProjectProgress(p.id);
         const isSelected = activeProject === p.id;
         const curPhase = p.currentPhase || 1;
 
@@ -840,12 +878,13 @@ function render() {
           links.push(`<a href="${p.prodUrl}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 transition font-medium" title="Production: ${p.prodUrl}">🌐 Prod</a>`);
         }
         if (p.testUrl) {
-          links.push(`<a href="${p.testUrl}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 transition font-medium" title="Testing/Staging: ${p.testUrl}">🧪 Test</a>`);
+          links.push(`<a href="${p.testUrl}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 transition font-medium" title="Testing/Preview: ${p.testUrl}">🧪 Test</a>`);
         }
         if (p.githubRepo) {
           const ghUrl = p.githubRepo.startsWith('http') ? p.githubRepo : `https://github.com/${p.githubRepo}`;
           links.push(`<a href="${ghUrl}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition font-medium" title="GitHub Repository: ${p.githubRepo}">🐙 Repo</a>`);
         }
+        links.push(`<button type="button" onclick="event.stopPropagation(); openEditLinksModal('${p.id}')" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 transition font-medium" title="新增或修改網址及 GitHub Repo">✏️ 連結</button>`);
 
         return `
           <div class="panze-card cursor-pointer rounded-xl p-4 transition relative flex flex-col justify-between ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-500/30 bg-indigo-50/50 dark:bg-indigo-950/20' : ''}">
@@ -855,11 +894,9 @@ function render() {
                 ${badgeHtml}
               </div>
 
-              ${links.length > 0 ? `
-                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  ${links.join('')}
-                </div>
-              ` : ''}
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                ${links.join('')}
+              </div>
 
               <div class="space-y-1">
                 <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 font-medium">
@@ -984,6 +1021,20 @@ window.addEventListener('load', () => {
     localStorage.setItem('york_cloud_config_v1', JSON.stringify(syncConfig));
     closeConfigModal();
     initSupabaseHub();
+  };
+
+  document.getElementById('btnCloseEditLinks').onclick = closeEditLinksModal;
+  document.getElementById('btnCancelEditLinks').onclick = closeEditLinksModal;
+  document.getElementById('btnSaveEditLinks').onclick = () => {
+    const projId = document.getElementById('editLinksProjId').value;
+    const proj = (state.projects || []).find(p => p.id === projId);
+    if (proj) {
+      proj.prodUrl = document.getElementById('editProdUrl').value.trim();
+      proj.testUrl = document.getElementById('editTestUrl').value.trim();
+      proj.githubRepo = document.getElementById('editGithubRepo').value.trim();
+      closeEditLinksModal();
+      save();
+    }
   };
 
   document.getElementById('btnForceReset').onclick = () => {
