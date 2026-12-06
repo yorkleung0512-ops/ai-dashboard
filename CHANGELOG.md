@@ -1,5 +1,9 @@
 # AI Dashboard refresh changelog
 
+## 2026-12-06 (Hong Kong time) — Yorlio, hk-paper-bot, and GrowPath cards
+
+Updated only the Yorlio, hk-paper-bot, and GrowPath `DEFAULT_DATA` cards in `index.html`. Yorlio production URL stays `https://yorlio.com`; GitHub typo `yorkleung0512-ops/yolio` is corrected to `yorkleung0512-ops/yorlio.com`. Replaced the stale landing-page task with current App Store / IAP / iOS-build facts (StoreKit PR #30 live; 1.0 still `PREPARE_FOR_SUBMISSION`; IAP `MISSING_METADATA`). hk-paper-bot is marked paused since 2026-11-03 with OpenD/trading follow-ups not to restart. GrowPath is marked archived / Supabase INACTIVE. Extended the one-time `seedRevision` merge (`2026-12-06-yorlio-paper-growpath`) so these three cards refresh in `york_ai_dashboard_master_v3` localStorage without wiping other local edits; Halo Kakak card content was not rewritten. Added `paused` and `archived` badges so those statuses are not shown as Active. No other project cards were edited.
+
 ## 2026-12-06 (Hong Kong time) — Halo Kakak card only
 
 Updated the live `DEFAULT_DATA` Halo Kakak project card in `index.html` to current facts: production URL `https://halo-kakak.com` (replacing `halo-kakak.pages.dev`), Play published in Hong Kong (`com.halokakak.app`), App Store 1.0 `REJECTED / UNRESOLVED_ISSUES` under Guideline 2.1 (not yet resubmitted), Google OAuth brand verification still rejected with retries paused on 2026-12-05, AI NCII statement only on the terms page, and GSC crawl / index-request status as of 2026-12-06. Replaced the stale Cantonese-to-Indonesian in-progress task with current open items (brand verification waiting; App Store rejection not yet resubmitted). Added a Halo-only `haloSeedRevision` merge so browsers with `york_ai_dashboard_master_v3` localStorage pick up this Halo card without wiping other local project edits. `default-data.json` is not loaded by the live page and was left unchanged. No other project cards were edited.
