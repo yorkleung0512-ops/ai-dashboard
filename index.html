@@ -238,6 +238,7 @@ const PHASE_NAMES = {
 };
 
 const DEFAULT_DATA = {
+  haloSeedRevision: '2026-12-06-halo-status',
   projects: [
     {
       id: 'agent-sync',
@@ -287,17 +288,19 @@ const DEFAULT_DATA = {
     {
       id: 'halo-kakak',
       name: '🏠 屋企家務通 (Halo Kakak!)',
-      desc: '香港僱主與印傭雙語家務管理、廣東話轉地道印尼文、TTS 與跨機即時同步',
-      status: 'ontrack',
-      currentPhase: 2,
-      prodUrl: 'https://halo-kakak.pages.dev/',
-      testUrl: 'https://halo-kakak.pages.dev/?mode=kakak',
+      desc: '香港僱主與印傭雙語家務協作應用。正式網站 https://halo-kakak.com（Cloudflare Pages，2026-12-05 已部署 PR #78／#79，tip SHA 37e2daa5837708d53f983f2986b341063a383ea0）。Google Play 已在香港上架（com.halokakak.app）。Apple App Store 1.0 為 REJECTED / UNRESOLVED_ISSUES（Guideline 2.1 Information Needed / App Completeness），尚未填覆或重新提交。Google OAuth 品牌驗證仍被拒；York 於 2026-12-05 暫停再試。Google 批准前，帳戶選擇器仍不會顯示 "Halo-Kakak"。公開網站的 AI NCII 聲明只留在條款頁，不在首頁、meta 或 og:description。GSC（截至 2026-12-06）：首頁上次爬取 2026-12-05 21:31（香港時間，已遲於 #79）；私隱政策與條款已於 2026-12-06 要求重新索引，當時上次爬取仍分別為 2026-12-05 09:43 與 2026-11-23 12:17（香港時間）。',
+      status: 'review',
+      currentPhase: 3,
+      prodUrl: 'https://halo-kakak.com',
+      testUrl: 'https://halo-kakak.com/?mode=kakak',
       githubRepo: 'yorkleung0512-ops/halo-kakak',
       tools: [
-        { tool: 'Atoms.dev / Bolt', role: '雙語模式切換與 Mobile-first 介面' },
-        { tool: 'Gemini API', role: '香港地道廣東話轉禮貌印尼文翻譯' },
-        { tool: 'Web Speech & TTS', role: 'zh-HK 語音輸入與 id-ID 語音朗讀' },
-        { tool: 'Supabase', role: '免登入 Room Code 跨手機雙向即時同步' }
+        { tool: 'Cloudflare Pages', role: '正式網站 halo-kakak.com（PR #78／#79，2026-12-05）' },
+        { tool: 'GitHub', role: 'yorkleung0512-ops/halo-kakak' },
+        { tool: 'Supabase', role: '後端與即時同步' },
+        { tool: 'Google Play', role: '已在香港上架（com.halokakak.app）' },
+        { tool: 'Apple App Store', role: '1.0 REJECTED / UNRESOLVED_ISSUES（Guideline 2.1）' },
+        { tool: 'Google Search Console', role: '索引與重新爬取' }
       ]
     },
     {
@@ -406,17 +409,27 @@ const DEFAULT_DATA = {
       ]
     },
     {
-      id: 't_kakak_1',
+      id: 't_kakak_brand_verification',
       projectId: 'halo-kakak',
-      phase: 2,
-      title: '【Halo Kakak】廣東話語音轉地道印尼文與常用家務詞庫實作',
-      status: 'in-progress',
-      note: '針對地道廣東話（買餸、百佳、隔塵網、煲湯）禮貌印尼文輸出',
-      promptSnippet: 'You are a translator for a Hong Kong family and their Indonesian domestic helper. Translate the following Hong Kong Cantonese household instructions into clear, polite, and natural Bahasa Indonesia starting with Tolong.',
+      phase: 3,
+      title: '【Halo Kakak】Google OAuth 品牌驗證仍被拒，暫緩再試',
+      status: 'todo',
+      note: '品牌驗證仍被拒。York 於 2026-12-05 表示「暫時唔使」再提交。Google 批准前，帳戶選擇器仍不會顯示 "Halo-Kakak"。不可將驗證標示為已完成。',
+      promptSnippet: '',
       subtasks: [
-        { text: '定義香港地道家務詞彙 Mapping (買餸/百佳/煲湯)', aiTool: 'Gemini API', done: true },
-        { text: '整合 Web Speech API (zh-HK) 與印尼文 TTS (id-ID)', aiTool: 'Web Speech & TTS', done: true },
-        { text: '微調 Gemini 翻譯 Prompt 確保語氣親切有禮 (Tolong...)', aiTool: 'Gemini API', done: false }
+        { text: '等待 Google 批准，或等 York 指示後才再提交驗證', aiTool: 'Google OAuth', done: false }
+      ]
+    },
+    {
+      id: 't_kakak_app_store_rejection',
+      projectId: 'halo-kakak',
+      phase: 3,
+      title: '【Halo Kakak】App Store 1.0 因 Guideline 2.1 被拒，尚未重新提交',
+      status: 'todo',
+      note: '狀態為 REJECTED / UNRESOLVED_ISSUES（Guideline 2.1 Information Needed / App Completeness）。Notes 尚未填寫或重新提交。',
+      promptSnippet: '',
+      subtasks: [
+        { text: '填寫 App Store 審核回覆並重新提交（尚未進行）', aiTool: 'Apple App Store', done: false }
       ]
     },
     {
@@ -474,8 +487,8 @@ function sanitizeState(data) {
     let testUrl = p.testUrl || '';
     let githubRepo = p.githubRepo || '';
     if (p.id === 'halo-kakak') {
-      if (!prodUrl) prodUrl = 'https://halo-kakak.pages.dev/';
-      if (!testUrl) testUrl = 'https://halo-kakak.pages.dev/?mode=kakak';
+      if (!prodUrl) prodUrl = 'https://halo-kakak.com';
+      if (!testUrl) testUrl = 'https://halo-kakak.com/?mode=kakak';
       if (!githubRepo) githubRepo = 'yorkleung0512-ops/halo-kakak';
     }
 
@@ -515,7 +528,49 @@ function sanitizeState(data) {
     }
   });
 
-  return { projects: cleanProjects, tasks: cleanTasks };
+  return mergeHaloKakakFromSeed({
+    projects: cleanProjects,
+    tasks: cleanTasks,
+    haloSeedRevision: data.haloSeedRevision || null
+  });
+}
+
+const HALO_PROJECT_ID = 'halo-kakak';
+const HALO_SEED_REVISION = '2026-12-06-halo-status';
+const HALO_STALE_SEED_TASK_IDS = ['t_kakak_1'];
+
+function mergeHaloKakakFromSeed(data) {
+  if (!data || typeof data !== 'object') return data;
+  if (data.haloSeedRevision === HALO_SEED_REVISION) return data;
+
+  const seedProj = (DEFAULT_DATA.projects || []).find(p => p.id === HALO_PROJECT_ID);
+  const seedTasks = (DEFAULT_DATA.tasks || []).filter(t => t.projectId === HALO_PROJECT_ID);
+  const seedTaskIds = new Set(seedTasks.map(t => t.id));
+  const dropTaskIds = new Set([...HALO_STALE_SEED_TASK_IDS, ...seedTaskIds]);
+
+  const projects = Array.isArray(data.projects) ? data.projects.map(p => {
+    if (p.id !== HALO_PROJECT_ID) return p;
+    return seedProj ? { ...seedProj } : p;
+  }) : [];
+  if (seedProj && !projects.some(p => p.id === HALO_PROJECT_ID)) {
+    projects.push({ ...seedProj });
+  }
+
+  const keptTasks = (Array.isArray(data.tasks) ? data.tasks : []).filter(t => {
+    if (t.projectId !== HALO_PROJECT_ID) return true;
+    return !dropTaskIds.has(t.id);
+  });
+  const mergedHaloTasks = seedTasks.map(t => ({
+    ...t,
+    subtasks: Array.isArray(t.subtasks) ? t.subtasks.map(s => ({ ...s })) : []
+  }));
+
+  return {
+    ...data,
+    projects,
+    tasks: keptTasks.concat(mergedHaloTasks),
+    haloSeedRevision: HALO_SEED_REVISION
+  };
 }
 
 const STORAGE_KEY = 'york_ai_dashboard_master_v3';
@@ -523,7 +578,12 @@ let state = DEFAULT_DATA;
 try {
   const local = localStorage.getItem(STORAGE_KEY);
   if (local) {
-    state = sanitizeState(JSON.parse(local));
+    const parsed = JSON.parse(local);
+    const beforeRevision = parsed && parsed.haloSeedRevision;
+    state = sanitizeState(parsed);
+    if (state.haloSeedRevision !== beforeRevision) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
   }
 } catch (e) {
   state = DEFAULT_DATA;

@@ -1,5 +1,10 @@
 # AI Dashboard refresh changelog
 
+## 2026-12-06 (Hong Kong time) — Halo Kakak card only
+
+Updated the live `DEFAULT_DATA` Halo Kakak project card in `index.html` to current facts: production URL `https://halo-kakak.com` (replacing `halo-kakak.pages.dev`), Play published in Hong Kong (`com.halokakak.app`), App Store 1.0 `REJECTED / UNRESOLVED_ISSUES` under Guideline 2.1 (not yet resubmitted), Google OAuth brand verification still rejected with retries paused on 2026-12-05, AI NCII statement only on the terms page, and GSC crawl / index-request status as of 2026-12-06. Replaced the stale Cantonese-to-Indonesian in-progress task with current open items (brand verification waiting; App Store rejection not yet resubmitted). Added a Halo-only `haloSeedRevision` merge so browsers with `york_ai_dashboard_master_v3` localStorage pick up this Halo card without wiping other local project edits. `default-data.json` is not loaded by the live page and was left unchanged. No other project cards were edited.
+
+
 - Export time: **2026-11-04T06:09:13.570514+00:00** (box local: 2026-11-04 ~14:09 UTC+8)
 - Compared to prior export: **2026-10-19T17:22:07.200961+00:00**
 - Source: agent_sync @ yorlio-staging (`foqgydlgzjsdwclsbimu`)
