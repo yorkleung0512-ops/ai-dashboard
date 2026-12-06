@@ -158,6 +158,8 @@
               <option value="ontrack">🟢 On Track (順暢)</option>
               <option value="active" selected>🟡 Active (積極推進)</option>
               <option value="review">🔴 Review (需覆核/卡關)</option>
+              <option value="paused">⏸ Paused (暫停／擱置)</option>
+              <option value="archived">📦 Archived (已封存)</option>
             </select>
           </div>
         </div>
@@ -238,7 +240,8 @@ const PHASE_NAMES = {
 };
 
 const DEFAULT_DATA = {
-  haloSeedRevision: '2026-12-06-halo-status',
+  seedRevision: '2026-12-06-yorlio-paper-growpath',
+  haloSeedRevision: '2026-12-06-yorlio-paper-growpath',
   projects: [
     {
       id: 'agent-sync',
@@ -306,8 +309,8 @@ const DEFAULT_DATA = {
     {
       id: 'hk-paper-bot',
       name: '📈 港股全自動模擬交易系統',
-      desc: '規則式趨勢策略、富途 OpenAPI 模擬帳戶、Python/PostgreSQL/Docker 架構',
-      status: 'active',
+      desc: '規則式趨勢策略、富途 OpenAPI 模擬帳戶、Python/PostgreSQL/Docker 架構。已由 2026-11-03 起暫停，直至 York 明確重開。Trading Expert 的 OpenD／Phase C routines 已停；在 York 重開前唔好再跟進 OpenD 或交易相關工作。',
+      status: 'paused',
       currentPhase: 3,
       prodUrl: '',
       testUrl: 'http://localhost:11111',
@@ -321,24 +324,25 @@ const DEFAULT_DATA = {
     {
       id: 'yorlio',
       name: '📈 Yorlio 財富管理',
-      desc: '跨券商資產追蹤、多幣種折算與客觀風險診斷',
-      status: 'ontrack',
-      currentPhase: 2,
+      desc: '跨券商資產追蹤、多幣種折算與客觀風險診斷。正式網站 https://yorlio.com。StoreKit PR #30 已於 2026-12-03 上線（squash SHA 3bfb283b5abfce4c636881fda3dbf602d9c88856）。App Store 1.0 仍為 PREPARE_FOR_SUBMISSION，尚未提交審核。IAP HK$39／月（com.yorlio.myapp.pro.monthly）仍為 MISSING_METADATA（未有審核截圖）。包含 StoreKit 的新 iOS build，以及相關後端環境／migration 工作仍未完成。不可將 Yorlio 標示為已提交或已批准。',
+      status: 'review',
+      currentPhase: 3,
       prodUrl: 'https://yorlio.com',
       testUrl: 'https://grannhiywmmbuqdbpydu.supabase.co',
-      githubRepo: 'yorkleung0512-ops/yolio',
+      githubRepo: 'yorkleung0512-ops/yorlio.com',
       tools: [
-        { tool: 'Atoms.dev', role: 'SaaS 前端原型與 UI' },
-        { tool: 'Claude MCP', role: '持倉 JSON 與風險診斷' },
-        { tool: 'Cloudflare', role: 'SEO 與 Landing Copy' },
-        { tool: 'Capacitor', role: 'iOS/Android 原生容器' }
+        { tool: 'Cloudflare Pages', role: '正式網站 yorlio.com' },
+        { tool: 'GitHub', role: 'yorkleung0512-ops/yorlio.com' },
+        { tool: 'Capacitor', role: 'iOS 原生容器' },
+        { tool: 'StoreKit / App Store', role: 'PR #30 已上線；1.0 仍為 PREPARE_FOR_SUBMISSION' },
+        { tool: 'Stripe', role: '網站／Android 結帳（IAP 只在原生 iOS）' }
       ]
     },
     {
       id: 'growpath',
       name: '🌱 GrowPath 兒童成長',
-      desc: '結構化問卷 Profile、國際研究框架與精準課程媒合',
-      status: 'active',
+      desc: '結構化問卷 Profile、國際研究框架與精準課程媒合。專案已封存（SoT growpath / hk-dev lifecycle 為 archived）。Supabase growpath-hk-dev 為 INACTIVE，唔好當作進行中專案。',
+      status: 'archived',
       currentPhase: 2,
       prodUrl: '',
       testUrl: 'https://growpath-hk-dev.supabase.co',
@@ -346,7 +350,7 @@ const DEFAULT_DATA = {
       tools: [
         { tool: 'Lovable', role: '問卷結構化與 Dashboard MVP' },
         { tool: 'Gemini API', role: '強項分析與 30 日計劃生成' },
-        { tool: 'Supabase', role: 'Profile 儲存與每週回顧' }
+        { tool: 'Supabase', role: 'Profile 儲存與每週回顧（現時 INACTIVE）' }
       ]
     },
     {
@@ -447,31 +451,41 @@ const DEFAULT_DATA = {
       ]
     },
     {
-      id: 't_bot_1',
+      id: 't_bot_paused',
       projectId: 'hk-paper-bot',
       phase: 3,
-      title: '執行 OpenD SIMULATE Integration Gate V1 (Phase B 唯讀驗證)',
-      status: 'in-progress',
-      note: '強制鎖定 TRD_ENV=SIMULATE、過濾 SIMULATE+HK+STOCK 帳戶、排查 TO-VERIFY',
-      promptSnippet: 'Run Phase B read-only validation against local OpenD, verify get_acc_list() filtering, quote permissions, and log redaction without placing any order.',
+      title: '【hk-paper-bot】已於 2026-11-03 暫停，待 York 明確重開',
+      status: 'todo',
+      note: 'York 決定先 focus Yorlio.com 同 halo-kakak。Trading Expert 的 OpenD／Phase C routines 已停。在 York 重開前唔好再跟進 OpenD 或交易相關工作。',
+      promptSnippet: '',
       subtasks: [
-        { text: '確認 OpenD 連線、行情上下文及 clean shutdown', aiTool: 'Futu OpenD', done: true },
-        { text: '執行 get_acc_list() 精確過濾 SIMULATE + HK + STOCK 帳戶及穩定的 acc_id', aiTool: 'Python / Pytest', done: false },
-        { text: '驗證 K 線歷史、手數、行情權限及隱私 Log 遮蔽', aiTool: 'Python / Pytest', done: false }
+        { text: '保持暫停；在 York 明確重開前不要重啟 OpenD 或交易 follow-ups', aiTool: 'Futu OpenD', done: false }
       ]
     },
     {
-      id: 't_yorlio_1',
+      id: 't_yorlio_app_store',
       projectId: 'yorlio',
-      phase: 2,
-      title: 'Yorlio 着陸頁重構與跨券商痛點呈現',
-      status: 'in-progress',
-      note: '聚焦香港/亞洲跨境 DIY 投資者痛點',
-      promptSnippet: 'Design a high-converting SaaS landing page hero section for Yorlio.com focusing on cross-brokerage portfolio tracking (BOCHK, Futu) and automated concentration risk alerts.',
+      phase: 3,
+      title: '【Yorlio】App Store 1.0 仍為 PREPARE_FOR_SUBMISSION，尚未提交',
+      status: 'todo',
+      note: 'StoreKit PR #30 已於 2026-12-03 上線（squash SHA 3bfb283b5abfce4c636881fda3dbf602d9c88856）。IAP HK$39／月仍為 MISSING_METADATA。不可將 Yorlio 標示為已提交或已批准。',
+      promptSnippet: '',
       subtasks: [
-        { text: '重構 Hero 主標題與 CTA 階層', aiTool: 'Atoms.dev', done: true },
-        { text: '設計跨券商（BOCHK / 富途）資產整合預覽圖', aiTool: 'Atoms.dev', done: false },
-        { text: '撰寫金融痛點 Copywriting 與免責說明', aiTool: 'Claude MCP', done: false }
+        { text: 'IAP HK$39／月（com.yorlio.myapp.pro.monthly）仍為 MISSING_METADATA，未有審核截圖', aiTool: 'Apple App Store', done: false },
+        { text: '尚未有包含 StoreKit 的新 iOS build（已連結的 build 1 沒有 StoreKit）', aiTool: 'Capacitor', done: false },
+        { text: '相關後端環境／migration 工作仍未完成', aiTool: 'GitHub', done: false }
+      ]
+    },
+    {
+      id: 't_growpath_archived',
+      projectId: 'growpath',
+      phase: 2,
+      title: '【GrowPath】專案已封存，Supabase 為 INACTIVE',
+      status: 'todo',
+      note: 'SoT growpath / hk-dev lifecycle 為 archived。Supabase growpath-hk-dev 為 INACTIVE。唔好當作進行中專案。',
+      promptSnippet: '',
+      subtasks: [
+        { text: '保持封存／INACTIVE；唔好當作進行中專案', aiTool: 'Supabase', done: false }
       ]
     }
   ]
@@ -490,6 +504,10 @@ function sanitizeState(data) {
       if (!prodUrl) prodUrl = 'https://halo-kakak.com';
       if (!testUrl) testUrl = 'https://halo-kakak.com/?mode=kakak';
       if (!githubRepo) githubRepo = 'yorkleung0512-ops/halo-kakak';
+    }
+    if (p.id === 'yorlio') {
+      if (!prodUrl) prodUrl = 'https://yorlio.com';
+      if (!githubRepo || githubRepo === 'yorkleung0512-ops/yolio') githubRepo = 'yorkleung0512-ops/yorlio.com';
     }
 
     return {
@@ -528,39 +546,47 @@ function sanitizeState(data) {
     }
   });
 
-  return mergeHaloKakakFromSeed({
+  return mergeManagedProjectsFromSeed({
     projects: cleanProjects,
     tasks: cleanTasks,
+    seedRevision: data.seedRevision || data.haloSeedRevision || null,
     haloSeedRevision: data.haloSeedRevision || null
   });
 }
 
-const HALO_PROJECT_ID = 'halo-kakak';
-const HALO_SEED_REVISION = '2026-12-06-halo-status';
-const HALO_STALE_SEED_TASK_IDS = ['t_kakak_1'];
+const SEED_REVISION = '2026-12-06-yorlio-paper-growpath';
+const SEED_MANAGED_PROJECT_IDS = ['halo-kakak', 'yorlio', 'hk-paper-bot', 'growpath'];
+const STALE_SEED_TASK_IDS = ['t_kakak_1', 't_yorlio_1', 't_bot_1'];
 
-function mergeHaloKakakFromSeed(data) {
+function mergeManagedProjectsFromSeed(data) {
   if (!data || typeof data !== 'object') return data;
-  if (data.haloSeedRevision === HALO_SEED_REVISION) return data;
+  const currentRevision = data.seedRevision || data.haloSeedRevision || null;
+  if (currentRevision === SEED_REVISION) return data;
 
-  const seedProj = (DEFAULT_DATA.projects || []).find(p => p.id === HALO_PROJECT_ID);
-  const seedTasks = (DEFAULT_DATA.tasks || []).filter(t => t.projectId === HALO_PROJECT_ID);
+  const managed = new Set(SEED_MANAGED_PROJECT_IDS);
+  const seedById = {};
+  (DEFAULT_DATA.projects || []).forEach(p => {
+    if (managed.has(p.id)) seedById[p.id] = p;
+  });
+  const seedTasks = (DEFAULT_DATA.tasks || []).filter(t => managed.has(t.projectId));
   const seedTaskIds = new Set(seedTasks.map(t => t.id));
-  const dropTaskIds = new Set([...HALO_STALE_SEED_TASK_IDS, ...seedTaskIds]);
+  const dropTaskIds = new Set([...STALE_SEED_TASK_IDS, ...seedTaskIds]);
 
   const projects = Array.isArray(data.projects) ? data.projects.map(p => {
-    if (p.id !== HALO_PROJECT_ID) return p;
-    return seedProj ? { ...seedProj } : p;
+    if (!managed.has(p.id)) return p;
+    return seedById[p.id] ? { ...seedById[p.id] } : p;
   }) : [];
-  if (seedProj && !projects.some(p => p.id === HALO_PROJECT_ID)) {
-    projects.push({ ...seedProj });
-  }
+  SEED_MANAGED_PROJECT_IDS.forEach(id => {
+    if (seedById[id] && !projects.some(p => p.id === id)) {
+      projects.push({ ...seedById[id] });
+    }
+  });
 
   const keptTasks = (Array.isArray(data.tasks) ? data.tasks : []).filter(t => {
-    if (t.projectId !== HALO_PROJECT_ID) return true;
+    if (!managed.has(t.projectId)) return true;
     return !dropTaskIds.has(t.id);
   });
-  const mergedHaloTasks = seedTasks.map(t => ({
+  const mergedSeedTasks = seedTasks.map(t => ({
     ...t,
     subtasks: Array.isArray(t.subtasks) ? t.subtasks.map(s => ({ ...s })) : []
   }));
@@ -568,8 +594,9 @@ function mergeHaloKakakFromSeed(data) {
   return {
     ...data,
     projects,
-    tasks: keptTasks.concat(mergedHaloTasks),
-    haloSeedRevision: HALO_SEED_REVISION
+    tasks: keptTasks.concat(mergedSeedTasks),
+    seedRevision: SEED_REVISION,
+    haloSeedRevision: SEED_REVISION
   };
 }
 
@@ -579,9 +606,10 @@ try {
   const local = localStorage.getItem(STORAGE_KEY);
   if (local) {
     const parsed = JSON.parse(local);
-    const beforeRevision = parsed && parsed.haloSeedRevision;
+    const beforeRevision = (parsed && (parsed.seedRevision || parsed.haloSeedRevision)) || null;
     state = sanitizeState(parsed);
-    if (state.haloSeedRevision !== beforeRevision) {
+    const afterRevision = state.seedRevision || state.haloSeedRevision || null;
+    if (afterRevision !== beforeRevision) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
   }
@@ -929,6 +957,10 @@ function render() {
           badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-500/30">🟢 On Track</span>';
         } else if (p.status === 'review') {
           badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-rose-500/30">🔴 Review</span>';
+        } else if (p.status === 'paused') {
+          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-400/40">⏸ Paused</span>';
+        } else if (p.status === 'archived') {
+          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-slate-200 text-slate-600 dark:bg-slate-900 dark:text-slate-400 border border-slate-500/40">📦 Archived</span>';
         } else {
           badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-500/30">🟡 Active</span>';
         }
