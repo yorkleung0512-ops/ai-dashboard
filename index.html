@@ -104,6 +104,68 @@
     </div>
   </div>
 
+  <!-- 編輯任務 Modal -->
+  <div id="editTaskModal" style="display: none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl">
+      <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 px-6 py-4 shrink-0">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">✏️ 編輯任務 (Edit Task)</h3>
+        <button id="btnCloseEditTask" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-base font-bold p-1 cursor-pointer">✕</button>
+      </div>
+      <input id="editTaskId" type="hidden" />
+      <div class="p-6 space-y-3.5 text-xs overflow-y-auto flex-1">
+        <div>
+          <label class="block text-slate-500 dark:text-slate-400 mb-1">任務標題</label>
+          <textarea id="editTaskTitle" rows="3" placeholder="輸入任務標題..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white focus:border-indigo-500 focus:outline-none"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-slate-500 dark:text-slate-400 mb-1">所屬專案</label>
+            <select id="editTaskProject" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2.5 py-2 text-slate-900 dark:text-white"></select>
+          </div>
+          <div>
+            <label class="block text-slate-500 dark:text-slate-400 mb-1">階段</label>
+            <select id="editTaskPhase" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2.5 py-2 text-slate-900 dark:text-white">
+              <option value="1">Phase 1: 需求釐清</option>
+              <option value="2">Phase 2: MVP 原型</option>
+              <option value="3">Phase 3: 實測反饋</option>
+              <option value="4">Phase 4: 變現驗證</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-500 dark:text-slate-400 mb-1">狀態</label>
+            <select id="editTaskStatus" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2.5 py-2 text-slate-900 dark:text-white">
+              <option value="todo">📋 To Do</option>
+              <option value="in-progress">⚡ In Progress</option>
+              <option value="done">✅ Done</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-500 dark:text-slate-400 mb-1">📌 備註 (Note)</label>
+          <textarea id="editTaskNote" rows="2" placeholder="補充說明、背景或決策紀錄（選填）" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white focus:border-indigo-500 focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-slate-500 dark:text-slate-400 mb-1">💡 內嵌 AI 開發 Prompt (選填)</label>
+          <textarea id="editTaskPrompt" rows="2" placeholder="可直接複製給 AI 工具執行的 Prompt 模板..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white mono focus:border-indigo-500 focus:outline-none"></textarea>
+        </div>
+        <div class="space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <label class="font-semibold text-slate-700 dark:text-slate-300">AI Sub-tasks</label>
+            <button id="btnAddEditSubtask" type="button" class="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline font-medium cursor-pointer">+ 新增細項</button>
+          </div>
+          <div id="editTaskSubtasksList" class="space-y-2"></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 px-6 py-4 border-t border-slate-100 dark:border-slate-800 shrink-0">
+        <button id="btnDeleteEditTask" type="button" class="px-3 py-1.5 rounded bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 text-xs font-medium cursor-pointer">🗑️ 刪除任務</button>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelEditTask" type="button" class="px-3 py-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs cursor-pointer">取消</button>
+          <button id="btnSaveEditTask" type="button" class="px-4 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer">儲存並同步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 新增專案 Modal -->
   <div id="addProjectModal" style="display: none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
@@ -491,10 +553,21 @@ const DEFAULT_DATA = {
   ]
 };
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function sanitizeState(data) {
   if (!data || typeof data !== 'object') return DEFAULT_DATA;
   const rawProjects = Array.isArray(data.projects) && data.projects.length > 0 ? data.projects : DEFAULT_DATA.projects;
   const rawTasks = Array.isArray(data.tasks) ? data.tasks : DEFAULT_DATA.tasks;
+  const deletedTaskIds = Array.isArray(data.deletedTaskIds) ? data.deletedTaskIds : [];
+  const deletedSet = new Set(deletedTaskIds);
 
   const cleanProjects = rawProjects.map(p => {
     let prodUrl = p.prodUrl || '';
@@ -541,7 +614,7 @@ function sanitizeState(data) {
   }));
 
   DEFAULT_DATA.tasks.forEach(defTask => {
-    if (!cleanTasks.some(ct => ct.id === defTask.id)) {
+    if (!deletedSet.has(defTask.id) && !cleanTasks.some(ct => ct.id === defTask.id)) {
       cleanTasks.push(defTask);
     }
   });
@@ -549,6 +622,7 @@ function sanitizeState(data) {
   return mergeManagedProjectsFromSeed({
     projects: cleanProjects,
     tasks: cleanTasks,
+    deletedTaskIds,
     seedRevision: data.seedRevision || data.haloSeedRevision || null,
     haloSeedRevision: data.haloSeedRevision || null
   });
@@ -762,6 +836,156 @@ function closeEditLinksModal() {
   document.getElementById('editLinksModal').style.display = 'none';
 }
 
+function updateEditSubtasksEmptyState() {
+  const list = document.getElementById('editTaskSubtasksList');
+  if (!list) return;
+  const hasRows = list.querySelectorAll('.edit-subtask-row').length > 0;
+  const existingHint = list.querySelector('.edit-subtask-empty');
+  if (!hasRows && !existingHint) {
+    const hint = document.createElement('div');
+    hint.className = 'edit-subtask-empty text-[11px] text-slate-400 italic py-1.5 px-2 rounded bg-slate-50 dark:bg-slate-950/60 border border-dashed border-slate-200 dark:border-slate-800';
+    hint.innerText = '尚無細項，可按「+ 新增細項」加入';
+    list.appendChild(hint);
+  } else if (hasRows && existingHint) {
+    existingHint.remove();
+  }
+}
+
+function appendEditSubtaskRow(sub = { text: '', aiTool: '', done: false }, shouldFocus = false) {
+  const list = document.getElementById('editTaskSubtasksList');
+  if (!list) return;
+
+  const row = document.createElement('div');
+  row.className = 'edit-subtask-row flex items-center gap-1.5';
+
+  const chk = document.createElement('input');
+  chk.type = 'checkbox';
+  chk.checked = Boolean(sub.done);
+  chk.className = 'edit-subtask-done rounded bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-0 shrink-0';
+
+  const textInput = document.createElement('input');
+  textInput.type = 'text';
+  textInput.value = sub.text || '';
+  textInput.placeholder = '細項內容';
+  textInput.className = 'edit-subtask-text flex-1 min-w-0 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2.5 py-1.5 text-slate-900 dark:text-white focus:border-indigo-500 focus:outline-none';
+
+  const toolInput = document.createElement('input');
+  toolInput.type = 'text';
+  toolInput.value = sub.aiTool || '';
+  toolInput.placeholder = '負責 AI';
+  toolInput.className = 'edit-subtask-tool w-28 sm:w-36 shrink-0 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2 py-1.5 text-indigo-600 dark:text-indigo-300 mono text-[11px] focus:border-indigo-500 focus:outline-none';
+
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.title = '刪除此細項';
+  delBtn.innerText = '✕';
+  delBtn.className = 'px-2 py-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 text-[11px] shrink-0 cursor-pointer';
+  delBtn.onclick = () => {
+    row.remove();
+    updateEditSubtasksEmptyState();
+  };
+
+  row.appendChild(chk);
+  row.appendChild(textInput);
+  row.appendChild(toolInput);
+  row.appendChild(delBtn);
+  list.appendChild(row);
+  updateEditSubtasksEmptyState();
+
+  if (shouldFocus) textInput.focus();
+}
+
+function openEditTaskModal(taskId) {
+  const t = (state.tasks || []).find(x => x.id === taskId);
+  if (!t) return;
+
+  const projSel = document.getElementById('editTaskProject');
+  projSel.innerHTML = '';
+  const projects = state.projects || [];
+  projects.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    opt.textContent = p.name;
+    projSel.appendChild(opt);
+  });
+  if (t.projectId && !projects.some(p => p.id === t.projectId)) {
+    const fallbackOpt = document.createElement('option');
+    fallbackOpt.value = t.projectId;
+    fallbackOpt.textContent = t.projectId;
+    projSel.appendChild(fallbackOpt);
+  }
+
+  document.getElementById('editTaskId').value = t.id;
+  document.getElementById('editTaskTitle').value = t.title || '';
+  projSel.value = t.projectId || (projects[0] ? projects[0].id : '');
+  document.getElementById('editTaskPhase').value = String(t.phase || 2);
+  document.getElementById('editTaskStatus').value = t.status || 'todo';
+  document.getElementById('editTaskNote').value = t.note || '';
+  document.getElementById('editTaskPrompt').value = t.promptSnippet || '';
+
+  const list = document.getElementById('editTaskSubtasksList');
+  list.innerHTML = '';
+  (t.subtasks || []).forEach(s => appendEditSubtaskRow(s, false));
+  updateEditSubtasksEmptyState();
+
+  document.getElementById('editTaskModal').style.display = 'flex';
+  document.getElementById('editTaskTitle').focus();
+}
+
+function closeEditTaskModal() {
+  document.getElementById('editTaskModal').style.display = 'none';
+}
+
+function saveEditedTask() {
+  const taskId = document.getElementById('editTaskId').value;
+  const t = (state.tasks || []).find(x => x.id === taskId);
+  if (!t) return;
+
+  const title = document.getElementById('editTaskTitle').value.trim();
+  if (!title) {
+    alert('請填寫任務標題！');
+    document.getElementById('editTaskTitle').focus();
+    return;
+  }
+
+  const rows = Array.from(document.querySelectorAll('#editTaskSubtasksList .edit-subtask-row'));
+  const subtasks = [];
+  rows.forEach(row => {
+    const text = row.querySelector('.edit-subtask-text').value.trim();
+    const aiTool = row.querySelector('.edit-subtask-tool').value.trim();
+    const done = row.querySelector('.edit-subtask-done').checked;
+    if (text) {
+      subtasks.push({ text, aiTool: aiTool || 'AI', done });
+    }
+  });
+
+  t.title = title;
+  t.projectId = document.getElementById('editTaskProject').value || t.projectId;
+  t.phase = parseInt(document.getElementById('editTaskPhase').value, 10) || 2;
+  t.status = document.getElementById('editTaskStatus').value || 'todo';
+  t.note = document.getElementById('editTaskNote').value.trim();
+  t.promptSnippet = document.getElementById('editTaskPrompt').value.trim();
+  t.subtasks = subtasks;
+
+  closeEditTaskModal();
+  save();
+}
+
+function deleteEditedTask() {
+  const taskId = document.getElementById('editTaskId').value;
+  const t = (state.tasks || []).find(x => x.id === taskId);
+  if (!t) return;
+  if (!confirm(`確定要刪除任務「${t.title}」嗎？`)) return;
+
+  state.tasks = (state.tasks || []).filter(x => x.id !== taskId);
+  if (DEFAULT_DATA.tasks.some(dt => dt.id === taskId)) {
+    if (!Array.isArray(state.deletedTaskIds)) state.deletedTaskIds = [];
+    if (!state.deletedTaskIds.includes(taskId)) state.deletedTaskIds.push(taskId);
+  }
+  closeEditTaskModal();
+  save();
+}
+
 function openAddProjectModal() {
   document.getElementById('projNewId').value = '';
   document.getElementById('projNewName').value = '';
@@ -828,6 +1052,13 @@ function copyPromptSnippet(text) {
   alert('已成功複製 AI Prompt 模板至剪貼簿！');
 }
 
+function copyTaskPrompt(taskId) {
+  const t = (state.tasks || []).find(x => x.id === taskId);
+  if (t && t.promptSnippet) {
+    copyPromptSnippet(t.promptSnippet);
+  }
+}
+
 function getProjectProgress(projId) {
   const pTasks = (state.tasks || []).filter(t => t.projectId === projId);
   let total = 0, done = 0;
@@ -842,50 +1073,57 @@ function getProjectProgress(projId) {
 
 function renderTaskCard(t) {
   const proj = (state.projects || []).find(p => p.id === t.projectId) || { name: t.projectId };
-  const subHtml = (t.subtasks || []).map((s, i) => `
+  const safeId = escapeHtml(t.id);
+  const subHtml = (t.subtasks || []).map((s, i) => {
+    const safeTool = escapeHtml(s.aiTool || 'AI');
+    return `
     <div class="flex items-start justify-between gap-2 text-xs py-1.5 border-b border-slate-100 dark:border-slate-800/40 last:border-0">
       <label class="flex items-start gap-2 cursor-pointer flex-1 ${s.done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-700 dark:text-slate-200'}">
-        <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSubtask('${t.id}', ${i})" class="mt-0.5 rounded bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-0">
-        <span>${s.text}</span>
+        <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSubtask('${safeId}', ${i})" class="mt-0.5 rounded bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-0">
+        <span class="break-words">${escapeHtml(s.text)}</span>
       </label>
-      <button onclick="filterAiTool('${s.aiTool}')" title="點選只過濾 ${s.aiTool} 的任務" class="text-[10px] mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-slate-200 dark:border-slate-800 whitespace-nowrap hover:border-indigo-500">${s.aiTool || 'AI'}</button>
+      <button type="button" data-tool="${safeTool}" onclick="filterAiTool(this.dataset.tool)" title="點選只過濾 ${safeTool} 的任務" class="text-[10px] mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-slate-200 dark:border-slate-800 whitespace-nowrap hover:border-indigo-500 cursor-pointer">${safeTool}</button>
     </div>
-  `).join('');
+  `;
+  }).join('');
 
   return `
     <div class="panze-card rounded-xl p-4 space-y-3.5 transition">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5">
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-950/80 text-indigo-700 dark:text-indigo-300 border border-slate-200 dark:border-slate-800">${proj.name}</span>
-          <select onchange="changePhase('${t.id}', this.value)" class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[10px] rounded px-1.5 py-0.5 text-slate-600 dark:text-slate-400">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-950/80 text-indigo-700 dark:text-indigo-300 border border-slate-200 dark:border-slate-800">${escapeHtml(proj.name)}</span>
+          <select onchange="changePhase('${safeId}', this.value)" class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[10px] rounded px-1.5 py-0.5 text-slate-600 dark:text-slate-400">
             <option value="1" ${t.phase===1?'selected':''}>P1 需求</option>
             <option value="2" ${t.phase===2?'selected':''}>P2 MVP</option>
             <option value="3" ${t.phase===3?'selected':''}>P3 實測</option>
             <option value="4" ${t.phase===4?'selected':''}>P4 變現</option>
           </select>
         </div>
-        <select onchange="changeStatus('${t.id}', this.value)" class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] rounded px-2 py-0.5 text-slate-700 dark:text-slate-300">
+        <select onchange="changeStatus('${safeId}', this.value)" class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] rounded px-2 py-0.5 text-slate-700 dark:text-slate-300">
           <option value="todo" ${t.status==='todo'?'selected':''}>📋 To Do</option>
           <option value="in-progress" ${t.status==='in-progress'?'selected':''}>⚡ In Progress</option>
           <option value="done" ${t.status==='done'?'selected':''}>✅ Done</option>
         </select>
       </div>
-      <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${t.title}</h4>
+      <div class="flex items-start justify-between gap-2">
+        <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug break-words flex-1">${escapeHtml(t.title)}</h4>
+        <button type="button" onclick="openEditTaskModal('${safeId}')" class="shrink-0 inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 transition font-medium cursor-pointer" title="編輯任務標題、備註與細項">✏️ 編輯</button>
+      </div>
       
       ${t.promptSnippet ? `
         <div class="flex items-center justify-between bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-500/20 rounded-lg px-2.5 py-1.5">
           <span class="text-[10px] text-indigo-700 dark:text-indigo-300 font-medium truncate max-w-[220px]">💡 內嵌 AI 開發 Prompt</span>
-          <button onclick="copyPromptSnippet(\`${t.promptSnippet.replace(/`/g, "\\`")}\`)" class="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline font-bold shrink-0">📋 複製 Prompt</button>
+          <button type="button" onclick="copyTaskPrompt('${safeId}')" class="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline font-bold shrink-0 cursor-pointer">📋 複製 Prompt</button>
         </div>
       ` : ''}
 
-      ${t.note ? `<div class="text-[11px] text-amber-800 dark:text-amber-300/90 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-500/20 rounded px-2.5 py-1">📌 ${t.note}</div>` : ''}
+      ${t.note ? `<div class="text-[11px] text-amber-800 dark:text-amber-300/90 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-500/20 rounded px-2.5 py-1 whitespace-pre-line break-words">📌 ${escapeHtml(t.note)}</div>` : ''}
       <div class="space-y-1.5 pt-1 border-t border-slate-100 dark:border-slate-800/80">
         <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mb-1">
           <span class="font-medium text-slate-700 dark:text-slate-300">AI Sub-tasks</span>
-          <button onclick="addSubtask('${t.id}')" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 cursor-pointer">+ 新增細項</button>
+          <button type="button" onclick="addSubtask('${safeId}')" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 cursor-pointer">+ 新增細項</button>
         </div>
-        <div class="panze-inner rounded-lg p-2.5 border space-y-0.5">${subHtml}</div>
+        <div class="panze-inner rounded-lg p-2.5 border space-y-0.5">${subHtml || '<div class="text-[11px] text-slate-400 italic py-1">尚無細項</div>'}</div>
       </div>
     </div>
   `;
@@ -1021,7 +1259,11 @@ function render() {
 
     const sel = document.getElementById('newProject');
     if (sel) {
-      sel.innerHTML = (state.projects || []).map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      const prevVal = sel.value;
+      sel.innerHTML = (state.projects || []).map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
+      if (prevVal && (state.projects || []).some(p => p.id === prevVal)) {
+        sel.value = prevVal;
+      }
     }
 
     const fLabel = document.getElementById('filterLabel');
@@ -1129,6 +1371,20 @@ window.addEventListener('load', () => {
     }
   };
 
+  document.getElementById('btnCloseEditTask').onclick = closeEditTaskModal;
+  document.getElementById('btnCancelEditTask').onclick = closeEditTaskModal;
+  document.getElementById('btnSaveEditTask').onclick = saveEditedTask;
+  document.getElementById('btnDeleteEditTask').onclick = deleteEditedTask;
+  document.getElementById('btnAddEditSubtask').onclick = () => appendEditSubtaskRow({ text: '', aiTool: '', done: false }, true);
+  document.getElementById('editTaskModal').addEventListener('click', (e) => {
+    if (e.target.id === 'editTaskModal') closeEditTaskModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.getElementById('editTaskModal').style.display === 'flex') {
+      closeEditTaskModal();
+    }
+  });
+
   document.getElementById('btnForceReset').onclick = () => {
     if (confirm('確定要清除本機快取並復原預設專案資料嗎？')) {
       localStorage.removeItem(STORAGE_KEY);
@@ -1203,6 +1459,7 @@ window.addEventListener('load', () => {
       title,
       status: 'in-progress',
       note: '',
+      promptSnippet: '',
       subtasks: [{ text: '落實執行方針', aiTool, done: false }]
     });
     document.getElementById('newTitle').value = '';
