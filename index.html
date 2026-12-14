@@ -75,31 +75,76 @@
     </div>
   </div>
 
-  <!-- 編輯專案連結 Modal -->
-  <div id="editLinksModal" style="display: none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
-        <h3 id="editLinksTitle" class="text-sm font-bold text-slate-900 dark:text-white">🔗 編輯專案連結與 Repo</h3>
-        <button id="btnCloseEditLinks" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-base font-bold p-1">✕</button>
+  <!-- 編輯專案 Modal -->
+  <div id="editProjectModal" style="display: none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl">
+      <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 px-6 py-4 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">✏️ 編輯專案 (Edit Project)</h3>
+          <span id="editProjIdBadge" class="text-[10px] mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0"></span>
+        </div>
+        <button id="btnCloseEditProject" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-base font-bold p-1 cursor-pointer">✕</button>
       </div>
-      <input id="editLinksProjId" type="hidden" />
-      <div class="space-y-3 text-xs">
+      <input id="editProjId" type="hidden" />
+      <div class="p-6 space-y-3.5 text-xs overflow-y-auto flex-1">
         <div>
-          <label class="block text-slate-500 dark:text-slate-400 mb-1">🌐 Production URL</label>
-          <input id="editProdUrl" type="url" placeholder="https://your-app.pages.dev/" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white mono">
+          <label class="block text-slate-500 dark:text-slate-400 mb-1">專案名稱 (含 Emoji)</label>
+          <input id="editProjName" type="text" placeholder="例如: 🏠 屋企家務通 (Halo Kakak!)" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white focus:border-indigo-500 focus:outline-none">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-500 dark:text-slate-400 mb-1">目前階段</label>
+            <select id="editProjPhase" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white">
+              <option value="1">Phase 1: 需求釐清</option>
+              <option value="2">Phase 2: MVP 原型</option>
+              <option value="3">Phase 3: 實測反饋</option>
+              <option value="4">Phase 4: 變現驗證</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-500 dark:text-slate-400 mb-1">健康狀態</label>
+            <select id="editProjStatus" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white">
+              <option value="ontrack">🟢 On Track (順暢)</option>
+              <option value="active">🟡 Active (積極推進)</option>
+              <option value="review">🔴 Review (需覆核/卡關)</option>
+              <option value="paused">⏸ Paused (暫停／擱置)</option>
+              <option value="archived">📦 Archived (已封存)</option>
+            </select>
+          </div>
         </div>
         <div>
-          <label class="block text-slate-500 dark:text-slate-400 mb-1">🧪 Testing / Preview URL</label>
-          <input id="editTestUrl" type="url" placeholder="https://staging-or-preview.url/" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white mono">
+          <label class="block text-slate-500 dark:text-slate-400 mb-1">專案簡介與狀態內容</label>
+          <textarea id="editProjDesc" rows="5" placeholder="輸入專案簡介、最新進度或狀態說明..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white leading-relaxed focus:border-indigo-500 focus:outline-none"></textarea>
         </div>
-        <div>
-          <label class="block text-slate-500 dark:text-slate-400 mb-1">🐙 GitHub Repo (owner/repo 或完整網址)</label>
-          <input id="editGithubRepo" type="text" placeholder="yorkleung0512-ops/repo-name" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-slate-900 dark:text-white mono">
+        <div class="space-y-2.5 bg-slate-50 dark:bg-slate-950/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+          <div class="font-semibold text-slate-700 dark:text-slate-300">🔗 專案連結與 Repo</div>
+          <div>
+            <label class="block text-slate-500 dark:text-slate-400 mb-1">🌐 Production URL</label>
+            <input id="editProjProdUrl" type="url" placeholder="https://your-app.pages.dev/" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded px-3 py-1.5 text-slate-900 dark:text-white mono focus:border-indigo-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-slate-500 dark:text-slate-400 mb-1">🧪 Testing / Preview URL</label>
+            <input id="editProjTestUrl" type="url" placeholder="https://staging-or-preview.url/" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded px-3 py-1.5 text-slate-900 dark:text-white mono focus:border-indigo-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-slate-500 dark:text-slate-400 mb-1">🐙 GitHub Repo (owner/repo 或完整網址)</label>
+            <input id="editProjGithubRepo" type="text" placeholder="yorkleung0512-ops/repo-name" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded px-3 py-1.5 text-slate-900 dark:text-white mono focus:border-indigo-500 focus:outline-none">
+          </div>
+        </div>
+        <div class="space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <label class="font-semibold text-slate-700 dark:text-slate-300">專用 AI 工具鏈</label>
+            <button id="btnAddEditProjTool" type="button" class="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline font-medium cursor-pointer">+ 新增工具</button>
+          </div>
+          <div id="editProjToolsList" class="space-y-2"></div>
         </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-        <button id="btnCancelEditLinks" type="button" class="px-3 py-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs">取消</button>
-        <button id="btnSaveEditLinks" type="button" class="px-4 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">儲存並同步</button>
+      <div class="flex items-center justify-between gap-2 px-6 py-4 border-t border-slate-100 dark:border-slate-800 shrink-0">
+        <button id="btnDeleteEditProject" type="button" class="px-3 py-1.5 rounded bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 text-xs font-medium cursor-pointer">🗑️ 刪除專案</button>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelEditProject" type="button" class="px-3 py-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs cursor-pointer">取消</button>
+          <button id="btnSaveEditProject" type="button" class="px-4 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer">儲存並同步</button>
+        </div>
       </div>
     </div>
   </div>
@@ -564,23 +609,27 @@ function escapeHtml(str) {
 
 function sanitizeState(data) {
   if (!data || typeof data !== 'object') return DEFAULT_DATA;
-  const rawProjects = Array.isArray(data.projects) && data.projects.length > 0 ? data.projects : DEFAULT_DATA.projects;
+  const deletedProjectIds = Array.isArray(data.deletedProjectIds) ? data.deletedProjectIds : [];
+  const deletedProjectSet = new Set(deletedProjectIds);
+  const rawProjects = Array.isArray(data.projects) && (data.projects.length > 0 || deletedProjectIds.length > 0)
+    ? data.projects
+    : DEFAULT_DATA.projects;
   const rawTasks = Array.isArray(data.tasks) ? data.tasks : DEFAULT_DATA.tasks;
   const deletedTaskIds = Array.isArray(data.deletedTaskIds) ? data.deletedTaskIds : [];
   const deletedSet = new Set(deletedTaskIds);
 
   const cleanProjects = rawProjects.map(p => {
-    let prodUrl = p.prodUrl || '';
-    let testUrl = p.testUrl || '';
-    let githubRepo = p.githubRepo || '';
+    let prodUrl = p.prodUrl !== undefined ? (p.prodUrl || '') : '';
+    let testUrl = p.testUrl !== undefined ? (p.testUrl || '') : '';
+    let githubRepo = p.githubRepo !== undefined ? (p.githubRepo || '') : '';
     if (p.id === 'halo-kakak') {
-      if (!prodUrl) prodUrl = 'https://halo-kakak.com';
-      if (!testUrl) testUrl = 'https://halo-kakak.com/?mode=kakak';
-      if (!githubRepo) githubRepo = 'yorkleung0512-ops/halo-kakak';
+      if (p.prodUrl === undefined) prodUrl = 'https://halo-kakak.com';
+      if (p.testUrl === undefined) testUrl = 'https://halo-kakak.com/?mode=kakak';
+      if (p.githubRepo === undefined) githubRepo = 'yorkleung0512-ops/halo-kakak';
     }
     if (p.id === 'yorlio') {
-      if (!prodUrl) prodUrl = 'https://yorlio.com';
-      if (!githubRepo || githubRepo === 'yorkleung0512-ops/yolio') githubRepo = 'yorkleung0512-ops/yorlio.com';
+      if (p.prodUrl === undefined) prodUrl = 'https://yorlio.com';
+      if (p.githubRepo === undefined || githubRepo === 'yorkleung0512-ops/yolio') githubRepo = 'yorkleung0512-ops/yorlio.com';
     }
 
     return {
@@ -597,7 +646,7 @@ function sanitizeState(data) {
   });
 
   DEFAULT_DATA.projects.forEach(defProj => {
-    if (!cleanProjects.some(cp => cp.id === defProj.id)) {
+    if (!deletedProjectSet.has(defProj.id) && !cleanProjects.some(cp => cp.id === defProj.id)) {
       cleanProjects.push(defProj);
     }
   });
@@ -622,6 +671,7 @@ function sanitizeState(data) {
   return mergeManagedProjectsFromSeed({
     projects: cleanProjects,
     tasks: cleanTasks,
+    deletedProjectIds,
     deletedTaskIds,
     seedRevision: data.seedRevision || data.haloSeedRevision || null,
     haloSeedRevision: data.haloSeedRevision || null
@@ -822,19 +872,142 @@ function closeConfigModal() {
   document.getElementById('configModal').style.display = 'none';
 }
 
-function openEditLinksModal(projId) {
+function updateEditProjToolsEmptyState() {
+  const list = document.getElementById('editProjToolsList');
+  if (!list) return;
+  const hasRows = list.querySelectorAll('.edit-proj-tool-row').length > 0;
+  const existingHint = list.querySelector('.edit-proj-tool-empty');
+  if (!hasRows && !existingHint) {
+    const hint = document.createElement('div');
+    hint.className = 'edit-proj-tool-empty text-[11px] text-slate-400 italic py-1.5 px-2 rounded bg-slate-50 dark:bg-slate-950/60 border border-dashed border-slate-200 dark:border-slate-800';
+    hint.innerText = '尚無工具，可按「+ 新增工具」加入';
+    list.appendChild(hint);
+  } else if (hasRows && existingHint) {
+    existingHint.remove();
+  }
+}
+
+function appendEditProjToolRow(item = { tool: '', role: '' }, shouldFocus = false) {
+  const list = document.getElementById('editProjToolsList');
+  if (!list) return;
+
+  const row = document.createElement('div');
+  row.className = 'edit-proj-tool-row flex items-center gap-1.5';
+
+  const toolInput = document.createElement('input');
+  toolInput.type = 'text';
+  toolInput.value = item.tool || '';
+  toolInput.placeholder = '工具名稱 (如 Supabase)';
+  toolInput.className = 'edit-tool-name w-32 sm:w-40 shrink-0 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2 py-1.5 text-emerald-600 dark:text-emerald-400 mono text-[11px] focus:border-indigo-500 focus:outline-none';
+
+  const roleInput = document.createElement('input');
+  roleInput.type = 'text';
+  roleInput.value = item.role || '';
+  roleInput.placeholder = '負責角色 / 用途（選填）';
+  roleInput.className = 'edit-tool-role flex-1 min-w-0 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2.5 py-1.5 text-slate-900 dark:text-white focus:border-indigo-500 focus:outline-none';
+
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.title = '刪除此工具';
+  delBtn.innerText = '✕';
+  delBtn.className = 'px-2 py-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 text-[11px] shrink-0 cursor-pointer';
+  delBtn.onclick = () => {
+    row.remove();
+    updateEditProjToolsEmptyState();
+  };
+
+  row.appendChild(toolInput);
+  row.appendChild(roleInput);
+  row.appendChild(delBtn);
+  list.appendChild(row);
+  updateEditProjToolsEmptyState();
+
+  if (shouldFocus) toolInput.focus();
+}
+
+function openEditProjectModal(projId) {
   const proj = (state.projects || []).find(p => p.id === projId);
   if (!proj) return;
-  document.getElementById('editLinksProjId').value = proj.id;
-  document.getElementById('editLinksTitle').innerText = `🔗 編輯連結：${proj.name}`;
-  document.getElementById('editProdUrl').value = proj.prodUrl || '';
-  document.getElementById('editTestUrl').value = proj.testUrl || '';
-  document.getElementById('editGithubRepo').value = proj.githubRepo || '';
-  document.getElementById('editLinksModal').style.display = 'flex';
+  document.getElementById('editProjId').value = proj.id;
+  document.getElementById('editProjIdBadge').innerText = proj.id;
+  document.getElementById('editProjName').value = proj.name || '';
+  document.getElementById('editProjPhase').value = String(proj.currentPhase || 2);
+  document.getElementById('editProjStatus').value = proj.status || 'active';
+  document.getElementById('editProjDesc').value = proj.desc || '';
+  document.getElementById('editProjProdUrl').value = proj.prodUrl || '';
+  document.getElementById('editProjTestUrl').value = proj.testUrl || '';
+  document.getElementById('editProjGithubRepo').value = proj.githubRepo || '';
+
+  const list = document.getElementById('editProjToolsList');
+  list.innerHTML = '';
+  (proj.tools || []).forEach(tl => appendEditProjToolRow(tl, false));
+  updateEditProjToolsEmptyState();
+
+  document.getElementById('editProjectModal').style.display = 'flex';
+  document.getElementById('editProjName').focus();
 }
-function closeEditLinksModal() {
-  document.getElementById('editLinksModal').style.display = 'none';
+
+function closeEditProjectModal() {
+  document.getElementById('editProjectModal').style.display = 'none';
 }
+
+function saveEditedProject() {
+  const projId = document.getElementById('editProjId').value;
+  const proj = (state.projects || []).find(p => p.id === projId);
+  if (!proj) return;
+
+  const name = document.getElementById('editProjName').value.trim();
+  if (!name) {
+    alert('請填寫專案名稱！');
+    document.getElementById('editProjName').focus();
+    return;
+  }
+
+  const rows = Array.from(document.querySelectorAll('#editProjToolsList .edit-proj-tool-row'));
+  const tools = [];
+  rows.forEach(row => {
+    const tool = row.querySelector('.edit-tool-name').value.trim();
+    const role = row.querySelector('.edit-tool-role').value.trim();
+    if (tool) {
+      tools.push({ tool, role: role || '專屬開發輔助' });
+    }
+  });
+
+  proj.name = name;
+  proj.currentPhase = parseInt(document.getElementById('editProjPhase').value, 10) || 2;
+  proj.status = document.getElementById('editProjStatus').value || 'active';
+  proj.desc = document.getElementById('editProjDesc').value.trim();
+  proj.prodUrl = document.getElementById('editProjProdUrl').value.trim();
+  proj.testUrl = document.getElementById('editProjTestUrl').value.trim();
+  proj.githubRepo = document.getElementById('editProjGithubRepo').value.trim();
+  proj.tools = tools;
+
+  closeEditProjectModal();
+  save();
+}
+
+function deleteEditedProject() {
+  const projId = document.getElementById('editProjId').value;
+  const proj = (state.projects || []).find(p => p.id === projId);
+  if (!proj) return;
+  const linkedTasksCount = (state.tasks || []).filter(t => t.projectId === projId).length;
+  const msg = linkedTasksCount > 0
+    ? `確定要刪除專案「${proj.name}」嗎？（此專案下共有 ${linkedTasksCount} 個任務，任務本身不會被刪除）`
+    : `確定要刪除專案「${proj.name}」嗎？`;
+  if (!confirm(msg)) return;
+
+  state.projects = (state.projects || []).filter(p => p.id !== projId);
+  if (DEFAULT_DATA.projects.some(dp => dp.id === projId)) {
+    if (!Array.isArray(state.deletedProjectIds)) state.deletedProjectIds = [];
+    if (!state.deletedProjectIds.includes(projId)) state.deletedProjectIds.push(projId);
+  }
+  if (activeProject === projId) activeProject = 'ALL';
+  closeEditProjectModal();
+  save();
+}
+
+function openEditLinksModal(projId) { openEditProjectModal(projId); }
+function closeEditLinksModal() { closeEditProjectModal(); }
 
 function updateEditSubtasksEmptyState() {
   const list = document.getElementById('editTaskSubtasksList');
@@ -1189,38 +1362,54 @@ function render() {
       pGrid.innerHTML = (state.projects || []).map(p => {
         const isSelected = activeProject === p.id;
         const curPhase = p.currentPhase || 1;
+        const safeId = escapeHtml(p.id);
+        const safeName = escapeHtml(p.name);
 
         let badgeHtml = '';
         if (p.status === 'ontrack') {
-          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-500/30">🟢 On Track</span>';
+          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-500/30 shrink-0">🟢 On Track</span>';
         } else if (p.status === 'review') {
-          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-rose-500/30">🔴 Review</span>';
+          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-rose-500/30 shrink-0">🔴 Review</span>';
         } else if (p.status === 'paused') {
-          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-400/40">⏸ Paused</span>';
+          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-400/40 shrink-0">⏸ Paused</span>';
         } else if (p.status === 'archived') {
-          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-slate-200 text-slate-600 dark:bg-slate-900 dark:text-slate-400 border border-slate-500/40">📦 Archived</span>';
+          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-slate-200 text-slate-600 dark:bg-slate-900 dark:text-slate-400 border border-slate-500/40 shrink-0">📦 Archived</span>';
         } else {
-          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-500/30">🟡 Active</span>';
+          badgeHtml = '<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-500/30 shrink-0">🟡 Active</span>';
         }
 
         const links = [];
         if (p.prodUrl) {
-          links.push(`<a href="${p.prodUrl}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 transition font-medium" title="Production: ${p.prodUrl}">🌐 Prod</a>`);
+          const safeProd = escapeHtml(p.prodUrl);
+          links.push(`<a href="${safeProd}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 transition font-medium" title="Production: ${safeProd}">🌐 Prod</a>`);
         }
         if (p.testUrl) {
-          links.push(`<a href="${p.testUrl}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 transition font-medium" title="Testing/Preview: ${p.testUrl}">🧪 Test</a>`);
+          const safeTest = escapeHtml(p.testUrl);
+          links.push(`<a href="${safeTest}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 transition font-medium" title="Testing/Preview: ${safeTest}">🧪 Test</a>`);
         }
         if (p.githubRepo) {
-          const ghUrl = p.githubRepo.startsWith('http') ? p.githubRepo : `https://github.com/${p.githubRepo}`;
-          links.push(`<a href="${ghUrl}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition font-medium" title="GitHub Repository: ${p.githubRepo}">🐙 Repo</a>`);
+          const ghUrl = escapeHtml(p.githubRepo.startsWith('http') ? p.githubRepo : `https://github.com/${p.githubRepo}`);
+          links.push(`<a href="${ghUrl}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition font-medium" title="GitHub Repository: ${escapeHtml(p.githubRepo)}">🐙 Repo</a>`);
         }
-        links.push(`<button type="button" onclick="event.stopPropagation(); openEditLinksModal('${p.id}')" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 transition font-medium" title="新增或修改網址及 GitHub Repo">✏️ 連結</button>`);
+        links.push(`<button type="button" onclick="event.stopPropagation(); openEditProjectModal('${safeId}')" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 transition font-medium cursor-pointer" title="編輯專案名稱、內容、階段、狀態、連結與 AI 工具">✏️ 編輯</button>`);
+
+        const toolsHtml = (p.tools || []).length > 0
+          ? (p.tools || []).map(tl => {
+              const safeTool = escapeHtml(tl.tool);
+              const tip = escapeHtml(tl.role ? `${tl.tool}：${tl.role}（點擊過濾）` : '點擊過濾此 AI 工具任務');
+              return `
+                <button type="button" data-tool="${safeTool}" onclick="event.stopPropagation(); filterAiTool(this.dataset.tool)" class="text-[10px] mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-slate-700 dark:text-slate-300 transition cursor-pointer" title="${tip}">
+                  <span class="text-emerald-600 dark:text-emerald-400">${safeTool}</span>
+                </button>
+              `;
+            }).join('')
+          : '<span class="text-[10px] text-slate-400 italic">尚無設定工具</span>';
 
         return `
           <div class="panze-card cursor-pointer rounded-xl p-4 transition relative flex flex-col justify-between ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-500/30 bg-indigo-50/50 dark:bg-indigo-950/20' : ''}">
-            <div class="space-y-2.5" onclick="filterProject('${p.id}')">
+            <div class="space-y-2.5" onclick="filterProject('${safeId}')">
               <div class="flex items-center justify-between gap-1">
-                <span class="font-bold text-sm text-slate-900 dark:text-white truncate">${p.name}</span>
+                <span class="font-bold text-sm text-slate-900 dark:text-white truncate" title="${safeName}">${safeName}</span>
                 ${badgeHtml}
               </div>
 
@@ -1239,17 +1428,13 @@ function render() {
                   `).join('')}
                 </div>
               </div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${p.desc || ''}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed whitespace-pre-line break-words">${escapeHtml(p.desc || '')}</p>
             </div>
 
             <div class="space-y-1.5 pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/80">
               <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">專用 AI 工具鏈 (點擊過濾)：</div>
               <div class="flex flex-wrap gap-1">
-                ${(p.tools || []).map(tl => `
-                  <button type="button" onclick="event.stopPropagation(); filterAiTool('${tl.tool}')" class="text-[10px] mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-slate-700 dark:text-slate-300 transition" title="點擊過濾此 AI 工具任務">
-                    <span class="text-emerald-600 dark:text-emerald-400">${tl.tool}</span>
-                  </button>
-                `).join('')}
+                ${toolsHtml}
               </div>
             </div>
           </div>
@@ -1357,19 +1542,14 @@ window.addEventListener('load', () => {
     initSupabaseHub();
   };
 
-  document.getElementById('btnCloseEditLinks').onclick = closeEditLinksModal;
-  document.getElementById('btnCancelEditLinks').onclick = closeEditLinksModal;
-  document.getElementById('btnSaveEditLinks').onclick = () => {
-    const projId = document.getElementById('editLinksProjId').value;
-    const proj = (state.projects || []).find(p => p.id === projId);
-    if (proj) {
-      proj.prodUrl = document.getElementById('editProdUrl').value.trim();
-      proj.testUrl = document.getElementById('editTestUrl').value.trim();
-      proj.githubRepo = document.getElementById('editGithubRepo').value.trim();
-      closeEditLinksModal();
-      save();
-    }
-  };
+  document.getElementById('btnCloseEditProject').onclick = closeEditProjectModal;
+  document.getElementById('btnCancelEditProject').onclick = closeEditProjectModal;
+  document.getElementById('btnSaveEditProject').onclick = saveEditedProject;
+  document.getElementById('btnDeleteEditProject').onclick = deleteEditedProject;
+  document.getElementById('btnAddEditProjTool').onclick = () => appendEditProjToolRow({ tool: '', role: '' }, true);
+  document.getElementById('editProjectModal').addEventListener('click', (e) => {
+    if (e.target.id === 'editProjectModal') closeEditProjectModal();
+  });
 
   document.getElementById('btnCloseEditTask').onclick = closeEditTaskModal;
   document.getElementById('btnCancelEditTask').onclick = closeEditTaskModal;
@@ -1380,8 +1560,9 @@ window.addEventListener('load', () => {
     if (e.target.id === 'editTaskModal') closeEditTaskModal();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.getElementById('editTaskModal').style.display === 'flex') {
-      closeEditTaskModal();
+    if (e.key === 'Escape') {
+      if (document.getElementById('editTaskModal').style.display === 'flex') closeEditTaskModal();
+      if (document.getElementById('editProjectModal').style.display === 'flex') closeEditProjectModal();
     }
   });
 
@@ -1441,6 +1622,9 @@ window.addEventListener('load', () => {
       githubRepo,
       tools: tools.length > 0 ? tools : [{ tool: 'PixiJS / Web Canvas', role: '全端開發輔助' }]
     });
+    if (Array.isArray(state.deletedProjectIds)) {
+      state.deletedProjectIds = state.deletedProjectIds.filter(x => x !== id);
+    }
 
     closeAddProjectModal();
     save();
