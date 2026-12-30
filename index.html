@@ -786,7 +786,10 @@ function updateSyncUI(status, msg) {
   if (!el) return;
   if (status === 'realtime') {
     el.className = 'text-[11px] px-2.5 py-1 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30';
-    el.innerText = '⚡ Supabase Realtime 連線中';
+    el.innerText = '⚡ Supabase Realtime 已連線';
+  } else if (status === 'connecting') {
+    el.className = 'text-[11px] px-2.5 py-1 rounded bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 animate-pulse';
+    el.innerText = '🔄 Supabase 連線中...';
   } else if (status === 'syncing') {
     el.className = 'text-[11px] px-2.5 py-1 rounded bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-500/30 animate-pulse';
     el.innerText = '🔄 推送中...';
@@ -801,12 +804,17 @@ function updateSyncUI(status, msg) {
 
 async function initSupabaseHub() {
   if (!syncConfig.sbUrl || !syncConfig.sbKey) {
+    supabaseClient = null;
     updateSyncUI('local');
     return;
   }
+  updateSyncUI('connecting');
   try {
+    if (supabaseClient) {
+      try { await supabaseClient.removeAllChannels(); } catch (e) {}
+    }
     supabaseClient = window.supabase.createClient(syncConfig.sbUrl, syncConfig.sbKey);
-    
+
     const { data, error } = await supabaseClient
       .from('ai_dashboard_state')
       .select('payload')
@@ -817,6 +825,8 @@ async function initSupabaseHub() {
       state = sanitizeState(data.payload);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       render();
+    } else if (error && error.code !== 'PGRST116') {
+      console.warn('Supabase initial fetch warning:', error);
     }
 
     supabaseClient
@@ -829,9 +839,16 @@ async function initSupabaseHub() {
           updateSyncUI('realtime');
         }
       })
-      .subscribe((status) => {
+      .subscribe((status, err) => {
         if (status === 'SUBSCRIBED') {
           updateSyncUI('realtime');
+        } else if (status === 'TIMED_OUT') {
+          updateSyncUI('error', '連線逾時');
+        } else if (status === 'CHANNEL_ERROR') {
+          console.error('Supabase Realtime Channel Error:', err);
+          updateSyncUI('error', 'Realtime 通道異常');
+        } else if (status === 'CLOSED') {
+          updateSyncUI('error', '連線已中斷');
         }
       });
   } catch (err) {
