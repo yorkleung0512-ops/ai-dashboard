@@ -1,5 +1,9 @@
 # AI Dashboard refresh changelog
 
+## 2026-12-31 (Hong Kong time) — Add AI Task Academy card
+
+Added the new project card `ai-task-academy` (`🎓 AI Task Academy / AI 任務學堂`, working title) to `DEFAULT_DATA.projects` in `index.html`. Marked as Local Development Preview (not yet live) with `status: 'active'`, `currentPhase: 2`, empty `prodUrl` / `testUrl` / `githubRepo` (no localhost URLs; noted as Local Dev / Coming Soon), and tech stack `Next.js (App Router)`, `TypeScript`, and `Supabase (Local)`. Existing browsers with `york_ai_dashboard_master_v3` localStorage automatically pick up the new card via `sanitizeState()` without modifying or overwriting any other project cards.
+
 ## 2026-12-06 (Hong Kong time) — Yorlio, hk-paper-bot, and GrowPath cards
 
 Updated only the Yorlio, hk-paper-bot, and GrowPath `DEFAULT_DATA` cards in `index.html`. Yorlio production URL stays `https://yorlio.com`; GitHub typo `yorkleung0512-ops/yolio` is corrected to `yorkleung0512-ops/yorlio.com`. Replaced the stale landing-page task with current App Store / IAP / iOS-build facts (StoreKit PR #30 live; 1.0 still `PREPARE_FOR_SUBMISSION`; IAP `MISSING_METADATA`). hk-paper-bot is marked paused since 2026-11-03 with OpenD/trading follow-ups not to restart. GrowPath is marked archived / Supabase INACTIVE. Extended the one-time `seedRevision` merge (`2026-12-06-yorlio-paper-growpath`) so these three cards refresh in `york_ai_dashboard_master_v3` localStorage without wiping other local edits; Halo Kakak card content was not rewritten. Added `paused` and `archived` badges so those statuses are not shown as Active. No other project cards were edited.
